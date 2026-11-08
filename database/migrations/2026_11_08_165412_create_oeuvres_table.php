@@ -13,15 +13,16 @@ return new class extends Migration
     {
         Schema::create('oeuvres', function (Blueprint $table) {
             $table->id();
-            $table->string('titre');
-            $table->enum('type', ['anime', 'manga']);
-            $table->unsignedSmallInteger('annee');
-            $table->enum('status', ['en_cours', 'termine', 'a_venir']);
-            $table->unsignedSmallInteger('nb_episodes_tomes')->nullable();
-            $table->string('studio');
-            $table->string('image')->nullable();
-            $table->text('synopsis');
-            $table->decimal('note', 3, 2)->default(0);
+            $table->string('titre_original')->nullable();
+            $table->string('titre_francais')->nullable();
+            $table->string('type')->nullable();
+            $table->string('genre')->nullable();
+            $table->string('auteur')->nullable();
+            $table->unsignedSmallInteger('annee_parution')->nullable();
+            $table->string('statut')->nullable();
+            $table->string('studio_animation')->nullable();
+            $table->unsignedSmallInteger('nombre_tomes')->nullable();
+            $table->unsignedSmallInteger('nombre_episodes')->nullable();
             $table->timestamps();
         });
     }
