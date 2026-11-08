@@ -3,9 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OeuvreController;
 
-Route::view('/', 'home');
+Route::view('/', 'home')->name('home');
 
-Route::view('/contact', 'contact');
+Route::view('/contact', 'contact')->name('contact');
 
 Route::view('/presentation', 'presentation');
 
