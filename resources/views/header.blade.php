@@ -1,8 +1,8 @@
 <header>
     <nav>
-        <a href="{{ url('/') }}">Otaku List</a>
-        <a href="{{ url('/contact') }}">Contact</a>
-        <a href="{{ url('/presentation') }}">Présentation</a>
+        <a href="{{ route('home') }}">Otaku List</a>
+        <a href="{{ route('contact') }}">Contact</a>
+        <a href="{{ route('presentation') }}">Présentation</a>
     </nav>
 </header>
 
