@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 
 class Oeuvre extends Model
 {
@@ -29,5 +31,11 @@ class Oeuvre extends Model
             'nombre_tomes' => 'integer',
             'nombre_episodes' => 'integer',
         ];
+    }
+
+    #[Scope]
+    public function ofStatus(Builder $query, ?string $status): Builder
+    {
+        return $query->when($status, fn (Builder $q, string $s) => $q->where('status', $s));
     }
 }
