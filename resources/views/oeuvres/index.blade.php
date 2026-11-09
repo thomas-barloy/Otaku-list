@@ -1,4 +1,3 @@
-blade
 @extends('layouts.app')
 
 @section('title', 'Œuvres - Otaku List')
@@ -12,7 +11,7 @@ blade
                 <option value="">Tous les statuts</option>
                 @foreach ($statuses as $status)
                     <option value="{{ $status }}" @selected($statutSelectionne === $status)>
-                        {{ ucfirst(strreplace('', ' ', $status)) }}
+                        {{ ucfirst(str_replace('_', ' ', $status)) }}
                     </option>
                 @endforeach
             </select>
