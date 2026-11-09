@@ -303,3 +303,31 @@ footer {
     padding-right: 20px;
 }
 
+
+
+/* Footer entièrement centré */
+footer {
+    text-align: center;
+}
+
+footer .footer-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    width: 100%;
+}
+
+footer .footer-bottom {
+    text-align: center;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+footer .footer-logo {
+    text-align: center;
+}
+
