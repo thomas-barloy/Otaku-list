@@ -16,9 +16,10 @@
                 @endforeach
             </select>
         </div>
-        <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-500">
+        <button type="submit"
+                class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-500">
             Filtrer
         </button>
     </form>
-    <x-oeuvre-grid :oeuvres="$oeuvres" />
+    <x-oeuvre-grid :oeuvres="$oeuvres"/>
 @endsection
