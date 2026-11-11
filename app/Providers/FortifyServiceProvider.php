@@ -83,5 +83,15 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetPasswordView(function ($request) {
             return view('auth.reset-password', ['request' => $request]);
         });
+        ResetPassword::toMailUsing(function (object $notifiable, string $url) {
+            return (new MailMessage)
+                ->subject('Réinitialisation de votre mot de passe')
+                ->greeting('Bonjour '.$notifiable->prenom.',')
+                ->line('Vous recevez cet e-mail car une demande de réinitialisation de mot de passe a été effectuée pour votre compte.')
+                ->action('Réinitialiser le mot de passe', $url)
+                ->line('Ce lien de réinitialisation expirera dans '.config('auth.passwords.users.expire').' minutes.')
+                ->line('Si vous n\'êtes pas à l\'origine de cette demande, aucune action n\'est requise.')
+                ->salutation('Cordialement,'.PHP_EOL.config('app.name'));
+        });
     }
 }
