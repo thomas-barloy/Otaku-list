@@ -1,58 +1,56 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+#Répartition des tâches sur le 2ème rendu de projet :
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# OTAKULIST (Rapport)
 
-## About Laravel
+**Formation :** BUT 2A  
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Membres du groupe :**
+* BARLOY Thomas
+* BEAUVAIS Maxence
+* DUBREUCQ Kévin
+* VANSTRACEELE Lucas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Répartition des tâches et suivi des tickets
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Nom | Tâche | Ticket | Visé par |
+| :--- | :--- | :--- | :--- |
+| **Kévin** | Créez les règles de routage. | #10 | Lucas |
+| **Kévin** | Utilisez la fabrique pour générer des données factices. | #14 | Maxence |
+| **Kévin** | Utilisez la fabrique pour générer des données factices. | #15 | Thomas |
+| **Kévin** | Créez le composant Blade `<x-alert>` dans votre projet OtakuList. | #27 | Thomas |
+| **Kévin** | Ajoutez le composant `<x-alert>` dans les layouts `layout.app` et `layout.guest` pour afficher les messages d'erreur de validation. | #29 | Maxence |
+| **Kévin** | Personnalisez l'email de réinitialisation du mot de passe en modifiant la méthode `toMailUsing` de la classe `Illuminate\Auth\Notifications\ResetPassword`. | #58 | Maxence |
+| **Maxence** | Mettez en place une base de données sqlite pour stocker les œuvres. | #11 | Lucas |
+| **Maxence** | Créez une entité `Oeuvre` avec une migration, un modèle, une fabrique et un seeder. | #12 | Kevin |
+| **Maxence** | Modifiez les fichiers créés pour définir les attributs de la classe `Oeuvre`. | #13 | Lucas |
+| **Maxence** | Créez un contrôleur `OeuvreController` pour gérer les œuvres. | #16 | Thomas |
+| **Maxence** | Ajoutez ou vérifiez que vous avez les icônes associées dans le menu de votre application. | #25 | Lucas |
+| **Maxence** | Créez le fichier `app/Actions/Fortify/AttemptToAuthenticate.php` pour gérer l'authentification de l'utilisateur et ajouter des messages d'erreur personnalisés. | #37 | Kevin |
+| **Maxence** | Modifiez le fichier `app/Providers/FortifyServiceProvider.php` pour utiliser votre fichier de gestion de requête de connexion et votre fichier de gestion de l'authentification. | #38 | Lucas |
+| **Maxence** | Créez la vue `forgot-password.blade.php` et la vue `reset-password.blade.php`. | #46 | Kevin |
+| **Maxence** | Créez le contrôleur `ProfilController` pour gérer le profil de l'utilisateur. | #51 | Kevin |
+| **Maxence** | Créez les vues `show.blade.php` et `edit.blade.php` pour afficher et modifier le profil de l'utilisateur. | #52 | Thomas |
+| **Maxence** | Ajoutez les routes pour gérer le profil de l'utilisateur. | #53 | Lucas |
+| **Maxence** | Modification de la routes pour les œuvres. | #59 | Thomas |
+| **Lucas** | Modifiez la méthode `index` du contrôleur `OeuvreController` pour qu'elle puisse récupérer la liste des films filtrée en fonction d'un critère de recherche (par exemple le statut ou la date de sortie). | #21 | Kevin |
+| **Lucas** | Modifiez la vue pour afficher un formulaire de recherche. | #22 | Thomas |
+| **Lucas** | Modifiez la méthode `index` du contrôleur `OeuvreController` pour qu'elle puisse récupérer la liste des œuvres filtrée en fonction d'un critère de recherche ou de la valeur d'un cookie. | #23 | Maxence |
+| **Lucas** | Modifiez le fichier `resources/css/app.js` pour importer les styles de FontAwesome. | #24 | Kevin |
+| **Thomas** | Créez une règle de routage pour accéder à la liste des œuvres. | #17 | Kevin |
+| **Thomas** | Créez un composant Blade `oeuvre-card.blade.php` pour afficher une œuvre et qui sera utilisée dans le composant de la question suivante. | #18 | Maxence |
+| **Thomas** | Créez un composant Blade `oeuvre-grid.blade.php` pour afficher la liste des œuvres sous la forme de grille et qui utilise le composant Blade `oeuvre-card.blade.php`. | #19 | Maxence |
+| **Thomas** | Créez une page qui liste les œuvres en utilisant les composants Blade. | #20 | Lucas |
+| **Thomas** | Configurez Fortify pour activer l'inscription, la connexion (uniquement dans un premier temps). | #30 | Kevin |
+| **Thomas** | Créez les vues pour la connexion et l'inscription des utilisateurs. | #32 | Lucas |
+| **Thomas** | Après la connexion, redirigez l'utilisateur vers la page d'accueil. | #34 | Maxence |
+| **Thomas** | Créez le fichier `app/Http/Requests/LoginRequest.php` pour gérer la validation de la requête de connexion et ajouter des messages d'erreur personnalisés. | #36 | Lucas |
+| **Thomas** | Modifiez le menu de navigation pour afficher le lien de déconnexion si l'utilisateur est connecté. | #40 | Kevin |
+| **Thomas** | Modifiez le menu de navigation pour afficher les liens de connexion et d'inscription si l'utilisateur n'est pas connecté. | #41 | Kevin |
+| **Thomas** | Modifiez la vue `register.blade.php` pour ajouter les champs `nom` et `prenom` (et supprimer `name`). | #42 | Lucas |
+| **Thomas** | Modifiez la méthode `create` de la classe `App\Actions\Fortify\CreateNewUser` pour ajouter les champs `nom` et `prenom`. | #43 | Maxence |
+| **Thomas** | Modifiez les règles de validation pour ajouter les champs `nom` et `prenom`. | #44 | Kevin |
+| **Thomas** | Ajoutez des messages d'erreur personnalisés pour les champs `nom` et `prenom` et les autres champs. | #45 | Lucas |
+| **Thomas** | Créez le composant `partials.flash-messages` pour afficher les messages de la session. | #56 | Maxence |
+| **Thomas** | Incluez le composant `partials.flash-messages` dans le layout `layout.app` ou `layout.guest` pour afficher les messages de la session. | #57 | Kevin |
