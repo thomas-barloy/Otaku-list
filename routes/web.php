@@ -10,7 +10,7 @@ Route::view('/contact', 'contact')->name('contact');
 
 Route::view('/presentation', 'presentation')->name('presentation');
 
-Route::get('/oeuvres', [OeuvreController::class, 'index'])->name('oeuvres.index');
+Route::resource('/oeuvres', 'OeuvreController')->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
