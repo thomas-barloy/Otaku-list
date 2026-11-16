@@ -1,0 +1,41 @@
+@props(['oeuvre'])
+
+<article class="rounded-lg border bg-white p-4 shadow-sm">
+
+    <h2 class="text-lg font-semibold">
+        {{ $oeuvre->titre_francais ?? $oeuvre->titre_original }}
+    </h2>
+
+    <p class="text-sm text-gray-500">
+        {{ ucfirst($oeuvre->type ?? '') }}
+        ·
+        {{ $oeuvre->annee_parution ?? 'Année inconnue' }}
+        ·
+        {{ $oeuvre->studio_animation ?? 'Studio inconnu' }}
+    </p>
+
+    <p class="text-sm">
+        Genre : {{ $oeuvre->genre ?? 'Non renseigné' }}
+    </p>
+
+    <p class="text-sm">
+        Auteur : {{ $oeuvre->auteur ?? 'Non renseigné' }}
+    </p>
+
+    <p class="text-sm">
+        Statut : {{ str_replace('_', ' ', $oeuvre->statut ?? 'Non renseigné') }}
+    </p>
+
+    @if ($oeuvre->nombre_tomes)
+        <p class="text-sm">
+            Nombre de tomes : {{ $oeuvre->nombre_tomes }}
+        </p>
+    @endif
+
+    @if ($oeuvre->nombre_episodes)
+        <p class="text-sm">
+            Nombre d'épisodes : {{ $oeuvre->nombre_episodes }}
+        </p>
+    @endif
+
+</article>
