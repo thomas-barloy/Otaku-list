@@ -5,83 +5,135 @@
                 <div class="mb-6">
                     <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Ajouter une œuvre</h1>
                     <p class="mt-1 text-sm text-gray-600 dark:text-neutral-400">
-                        Remplissez les informations ci-dessous pour ajouter une nouvelle œuvre à la liste.
+                        Renseignez les informations de l'œuvre à ajouter au catalogue.
                     </p>
                 </div>
 
                 <!-- Formulaire -->
-                <form method="POST" action="{{ route('oeuvres.store') }}" enctype="multipart/form-data">
+                <form method="POST" action="{{ route('oeuvres.store') }}">
                     @csrf
 
                     <div class="grid gap-y-4">
-                        <!-- Titre -->
-                        <div>
-                            <x-label class="mb-2 dark:text-white" for="titre" :value="__('Titre de l\'œuvre')" />
-                            <x-input id="titre"
-                                     class="block w-full"
-                                     type="text"
-                                     name="titre"
-                                     :value="old('titre')"
-                                     required
-                                     autofocus />
+                        <!-- Titres -->
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="titre_francais" :value="__('Titre français')" />
+                                <x-input id="titre_francais"
+                                         class="block w-full"
+                                         type="text"
+                                         name="titre_francais"
+                                         :value="old('titre_francais')"
+                                         autofocus />
+                            </div>
+
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="titre_original" :value="__('Titre original')" />
+                                <x-input id="titre_original"
+                                         class="block w-full"
+                                         type="text"
+                                         name="titre_original"
+                                         :value="old('titre_original')"
+                                         required />
+                            </div>
                         </div>
 
-                        <!-- Type (Anime, Manga, etc.) -->
-                        <div>
-                            <x-label class="mb-2 dark:text-white" for="type" :value="__('Type')" />
-                            <select id="type"
-                                    name="type"
-                                    class="border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-md shadow-sm block w-full dark:bg-neutral-800 dark:border-neutral-700 dark:text-white"
-                                    required>
-                                <option value="" disabled {{ old('type') ? '' : 'selected' }}>Sélectionnez un type</option>
-                                <option value="Anime" {{ old('type') == 'Anime' ? 'selected' : '' }}>Anime</option>
-                                <option value="Manga" {{ old('type') == 'Manga' ? 'selected' : '' }}>Manga</option>
-                                <option value="Light Novel" {{ old('type') == 'Light Novel' ? 'selected' : '' }}>Light Novel</option>
-                                <option value="Webtoon" {{ old('type') == 'Webtoon' ? 'selected' : '' }}>Webtoon</option>
-                            </select>
+                        <!-- Type & Statut -->
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="type" :value="__('Type')" />
+                                <select id="type"
+                                        name="type"
+                                        class="border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-md shadow-sm block w-full dark:bg-neutral-800 dark:border-neutral-700 dark:text-white"
+                                        required>
+                                    <option value="" disabled {{ old('type') ? '' : 'selected' }}>Sélectionnez un type</option>
+                                    <option value="anime" {{ old('type') == 'anime' ? 'selected' : '' }}>Anime</option>
+                                    <option value="manga" {{ old('type') == 'manga' ? 'selected' : '' }}>Manga</option>
+                                    <option value="light_novel" {{ old('type') == 'light_novel' ? 'selected' : '' }}>Light Novel</option>
+                                    <option value="webtoon" {{ old('type') == 'webtoon' ? 'selected' : '' }}>Webtoon</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="statut" :value="__('Statut')" />
+                                <select id="statut"
+                                        name="statut"
+                                        class="border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-md shadow-sm block w-full dark:bg-neutral-800 dark:border-neutral-700 dark:text-white"
+                                        required>
+                                    <option value="" disabled {{ old('statut') ? '' : 'selected' }}>Sélectionnez un statut</option>
+                                    <option value="en_cours" {{ old('statut') == 'en_cours' ? 'selected' : '' }}>En cours</option>
+                                    <option value="termine" {{ old('statut') == 'termine' ? 'selected' : '' }}>Terminé</option>
+                                    <option value="a_venir" {{ old('statut') == 'a_venir' ? 'selected' : '' }}>À venir</option>
+                                    <option value="en_pause" {{ old('statut') == 'en_pause' ? 'selected' : '' }}>En pause</option>
+                                </select>
+                            </div>
                         </div>
 
-                        <!-- Auteur / Studio -->
-                        <div>
-                            <x-label class="mb-2 dark:text-white" for="auteur" :value="__('Auteur / Studio')" />
-                            <x-input id="auteur"
-                                     class="block w-full"
-                                     type="text"
-                                     name="auteur"
-                                     :value="old('auteur')"
-                                     required />
+                        <!-- Genre & Année de parution -->
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="genre" :value="__('Genre')" />
+                                <x-input id="genre"
+                                         class="block w-full"
+                                         type="text"
+                                         name="genre"
+                                         placeholder="Action, Aventure, Fantasy..."
+                                         :value="old('genre')" />
+                            </div>
+
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="annee_parution" :value="__('Année de parution')" />
+                                <x-input id="annee_parution"
+                                         class="block w-full"
+                                         type="number"
+                                         name="annee_parution"
+                                         min="1900"
+                                         max="{{ date('Y') + 5 }}"
+                                         :value="old('annee_parution')" />
+                            </div>
                         </div>
 
-                        <!-- Nombre d'épisodes ou de tomes -->
-                        <div>
-                            <x-label class="mb-2 dark:text-white" for="nb_episodes" :value="__('Nombre d\'épisodes / tomes')" />
-                            <x-input id="nb_episodes"
-                                     class="block w-full"
-                                     type="number"
-                                     name="nb_episodes"
-                                     min="1"
-                                     :value="old('nb_episodes')" />
+                        <!-- Auteur & Studio d'animation -->
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="auteur" :value="__('Auteur')" />
+                                <x-input id="auteur"
+                                         class="block w-full"
+                                         type="text"
+                                         name="auteur"
+                                         :value="old('auteur')" />
+                            </div>
+
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="studio_animation" :value="__('Studio d\'animation')" />
+                                <x-input id="studio_animation"
+                                         class="block w-full"
+                                         type="text"
+                                         name="studio_animation"
+                                         :value="old('studio_animation')" />
+                            </div>
                         </div>
 
-                        <!-- Synopsis / Description -->
-                        <div>
-                            <x-label class="mb-2 dark:text-white" for="synopsis" :value="__('Synopsis')" />
-                            <textarea id="synopsis"
-                                      name="synopsis"
-                                      rows="4"
-                                      class="border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-md shadow-sm block w-full dark:bg-neutral-800 dark:border-neutral-700 dark:text-white"
-                                      required>{{ old('synopsis') }}</textarea>
-                        </div>
+                        <!-- Nombre de tomes & Nombre d'épisodes -->
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="nombre_tomes" :value="__('Nombre de tomes')" />
+                                <x-input id="nombre_tomes"
+                                         class="block w-full"
+                                         type="number"
+                                         name="nombre_tomes"
+                                         min="1"
+                                         :value="old('nombre_tomes')" />
+                            </div>
 
-                        <!-- Image de couverture (Optionnel) -->
-                        <div>
-                            <x-label class="mb-2 dark:text-white" for="image" :value="__('Image de couverture (URL ou fichier)')" />
-                            <x-input id="image"
-                                     class="block w-full"
-                                     type="text"
-                                     name="image"
-                                     placeholder="https://..."
-                                     :value="old('image')" />
+                            <div>
+                                <x-label class="mb-2 dark:text-white" for="nombre_episodes" :value="__('Nombre d\'épisodes')" />
+                                <x-input id="nombre_episodes"
+                                         class="block w-full"
+                                         type="number"
+                                         name="nombre_episodes"
+                                         min="1"
+                                         :value="old('nombre_episodes')" />
+                            </div>
                         </div>
 
                         <!-- Boutons d'action -->
@@ -92,7 +144,7 @@
                             </a>
                             <button type="submit"
                                     class="py-2.5 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700">
-                                {{ __('Enregistrer l\'œuvre') }}
+                                {{ __('Ajouter l\'œuvre') }}
                             </button>
                         </div>
                     </div>
