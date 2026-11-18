@@ -43,4 +43,16 @@ class OeuvreController extends Controller
                 self::STATUS_COOKIE_MINUTES
             );
     }
+
+    /**
+     * Affiche les détails d'une œuvre spécifique.
+     */
+    public function show($id)
+    {
+        // Récupère l'œuvre ou génère une erreur 404 si elle n'est pas trouvée
+        $oeuvre = Oeuvre::findOrFail($id);
+
+        // Retourne la vue en lui passant l'œuvre
+        return view('oeuvres.show', compact('oeuvre'));
+    }
 }
