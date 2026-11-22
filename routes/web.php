@@ -13,7 +13,7 @@ Route::view('/presentation', 'presentation')->name('presentation');
 Route::get('/oeuvres', [OeuvreController::class, 'index'])->name('oeuvres.index');
 
 Route::resource('oeuvres', OeuvreController::class)
-    ->only(['show', 'create', 'store'])
+    ->only(['show', 'create', 'store', 'edit', 'update'])
     ->middleware('auth');
 
 Route::middleware('auth')->group(function () {

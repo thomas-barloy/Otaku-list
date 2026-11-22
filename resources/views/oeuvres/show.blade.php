@@ -44,6 +44,8 @@
                 <a href="{{ route('oeuvres.index') }}" class="btn btn-secondary">
                     <i class="fa-solid fa-arrow-left"></i> Retour à la liste
                 </a>
+
+                <x-oeuvre-actions :oeuvre="$oeuvre"/>
             </div>
         </div>
     </div>
