@@ -2,11 +2,11 @@
     <div class="flex flex-wrap items-start justify-between gap-4">
         <h1>Liste des œuvres</h1>
 
-        @auth
+        @can('create', \App\Models\Oeuvre::class)
             <a href="{{ route('oeuvres.create') }}" class="btn">
                 <i class="fa-solid fa-plus"></i> Ajouter une œuvre
             </a>
-        @endauth
+        @endcan
     </div>
 
     <form method="GET" action="{{ route('oeuvres.index') }}" class="mb-6 flex flex-wrap items-end gap-3">
