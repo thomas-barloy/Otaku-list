@@ -1,9 +1,14 @@
-@extends('layouts.app')
+<x-layout.app title="Œuvres - Otaku List">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+        <h1>Liste des œuvres</h1>
 
-@section('title', 'Œuvres - Otaku List')
+        @auth
+            <a href="{{ route('oeuvres.create') }}" class="btn">
+                <i class="fa-solid fa-plus"></i> Ajouter une œuvre
+            </a>
+        @endauth
+    </div>
 
-@section('content')
-    <h1>Liste des œuvres</h1>
     <form method="GET" action="{{ route('oeuvres.index') }}" class="mb-6 flex flex-wrap items-end gap-3">
         <div>
             <label for="status" class="block text-sm font-medium text-gray-700">Statut</label>
@@ -21,5 +26,6 @@
             Filtrer
         </button>
     </form>
+
     <x-oeuvre-grid :oeuvres="$oeuvres"/>
-@endsection
+</x-layout.app>

@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Oeuvre;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 
 class OeuvreController extends Controller
 {
@@ -51,5 +53,69 @@ class OeuvreController extends Controller
     public function show(Oeuvre $oeuvre): View
     {
         return view('oeuvres.show', compact('oeuvre'));
+    }
+
+    /**
+     * Affiche le formulaire de création d'une œuvre.
+     */
+    public function create(): View
+    {
+        return view('oeuvres.create');
+    }
+
+    /**
+     * Enregistre une nouvelle œuvre.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $donnees = $this->valider($request);
+
+        if ($image = $this->stockerImage($request)) {
+            $donnees['image'] = $image;
+        }
+
+        $oeuvre = Oeuvre::create($donnees);
+
+        return redirect()
+            ->route('oeuvres.index')
+            ->with('success', "L'œuvre « {$oeuvre->titre} » a été créée avec succès.");
+    }
+
+    /**
+     * Règles de validation communes à la création et à la modification.
+     * Le fichier image est volontairement retiré du résultat : il est traité à part.
+     *
+     * @return array<string, mixed>
+     */
+    private function valider(Request $request): array
+    {
+        $donnees = $request->validate([
+            'titre_original' => ['required', 'string', 'max:255'],
+            'titre_francais' => ['nullable', 'string', 'max:255'],
+            'type' => ['required', 'string', 'max:100'],
+            'genre' => ['nullable', 'string', 'max:255'],
+            'auteur' => ['nullable', 'string', 'max:255'],
+            'annee_parution' => ['nullable', 'integer', 'between:1900,'.((int) date('Y') + 5)],
+            'statut' => ['required', Rule::in(Oeuvre::STATUTS)],
+            'studio_animation' => ['nullable', 'string', 'max:255'],
+            'nombre_tomes' => ['nullable', 'integer', 'min:1', 'max:65535'],
+            'nombre_episodes' => ['nullable', 'integer', 'min:1', 'max:65535'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        unset($donnees['image']);
+
+        return $donnees;
+    }
+
+    /**
+     * Stocke l'image envoyée (disque « public ») et renvoie son chemin, ou null s'il n'y en a pas.
+     */
+    private function stockerImage(Request $request): ?string
+    {
+        return $request->hasFile('image')
+            ? $request->file('image')->store('oeuvres', 'public')
+            : null;
     }
 }
