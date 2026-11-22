@@ -4,63 +4,46 @@ namespace App\Policies;
 
 use App\Models\Oeuvre;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class OeuvrePolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Tout le monde, y compris les anonymes, peut voir la liste.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
-     * Determine whether the user can view the model.
+     * Tout utilisateur authentifié peut voir le détail d'une œuvre
+     * (un anonyme est refusé automatiquement : le paramètre $user n'est pas nullable).
      */
     public function view(User $user, Oeuvre $oeuvre): bool
     {
-        return false;
+        return true;
     }
 
-    /**
-     * Determine whether the user can create models.
-     */
     public function create(User $user): bool
     {
-        return false;
+        return $this->peutGerer($user);
     }
 
-    /**
-     * Determine whether the user can update the model.
-     */
     public function update(User $user, Oeuvre $oeuvre): bool
     {
-        return false;
+        return $this->peutGerer($user);
     }
 
-    /**
-     * Determine whether the user can delete the model.
-     */
     public function delete(User $user, Oeuvre $oeuvre): bool
     {
-        return false;
+        return $this->peutGerer($user);
     }
 
     /**
-     * Determine whether the user can restore the model.
+     * Seuls les contributeurs et les administrateurs gèrent les œuvres.
      */
-    public function restore(User $user, Oeuvre $oeuvre): bool
+    private function peutGerer(User $user): bool
     {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Oeuvre $oeuvre): bool
-    {
-        return false;
+        return $user->hasRole(User::ROLE_CONTRIBUTEUR, User::ROLE_ADMINISTRATEUR);
     }
 }

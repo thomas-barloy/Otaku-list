@@ -7,8 +7,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class OeuvreController extends Controller
 {
@@ -49,10 +49,12 @@ class OeuvreController extends Controller
     }
 
     /**
-     * Affiche les détails d'une œuvre.
+     * Affiche les détails d'une œuvre (404 automatique si elle n'existe pas).
      */
     public function show(Oeuvre $oeuvre): View
     {
+        $this->authorize('view', $oeuvre);
+
         return view('oeuvres.show', compact('oeuvre'));
     }
 
@@ -61,6 +63,8 @@ class OeuvreController extends Controller
      */
     public function create(): View
     {
+        $this->authorize('create', Oeuvre::class);
+
         return view('oeuvres.create');
     }
 
@@ -69,6 +73,8 @@ class OeuvreController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $this->authorize('create', Oeuvre::class);
+
         $donnees = $this->valider($request);
 
         if ($image = $this->stockerImage($request)) {
@@ -87,6 +93,8 @@ class OeuvreController extends Controller
      */
     public function edit(Oeuvre $oeuvre): View
     {
+        $this->authorize('update', $oeuvre);
+
         return view('oeuvres.edit', compact('oeuvre'));
     }
 
@@ -95,6 +103,8 @@ class OeuvreController extends Controller
      */
     public function update(Request $request, Oeuvre $oeuvre): RedirectResponse
     {
+        $this->authorize('update', $oeuvre);
+
         $donnees = $this->valider($request);
 
         // Nouvelle image : on remplace l'ancienne sur le disque
@@ -115,6 +125,8 @@ class OeuvreController extends Controller
      */
     public function destroy(Oeuvre $oeuvre): RedirectResponse
     {
+        $this->authorize('delete', $oeuvre);
+
         $titre = $oeuvre->titre;
 
         $this->supprimerImage($oeuvre);
