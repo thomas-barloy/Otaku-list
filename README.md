@@ -1,4 +1,4 @@
-#Répartition des tâches sur le 2ème rendu de projet :
+# Répartition des tâches sur le 2ème rendu de projet :
 
 # OTAKULIST (Rapport)
 
