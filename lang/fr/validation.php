@@ -98,6 +98,7 @@ return [
     'timezone' => 'Le champ :attribute doit être un fuseau horaire valide.',
     'unique' => 'La valeur du champ :attribute est déjà utilisée.',
     'url' => 'Le format du champ :attribute est invalide.',
+    'uploaded' => 'Le fichier :attribute n\'a pas pu être téléchargé.',
 
     'custom' => [
         'attribute-name' => [
@@ -113,5 +114,17 @@ return [
         'password' => 'mot de passe',
         'password_confirmation' => 'confirmation du mot de passe',
         'current_password' => 'mot de passe actuel',
+        'titre_original' => 'titre original',
+        'titre_francais' => 'titre français',
+        'type' => 'type',
+        'genre' => 'genre',
+        'auteur' => 'auteur',
+        'annee_parution' => 'année de parution',
+        'statut' => 'statut',
+        'studio_animation' => 'studio d\'animation',
+        'nombre_tomes' => 'nombre de tomes',
+        'nombre_episodes' => 'nombre d\'épisodes',
+        'description' => 'description',
+        'image' => 'image',
     ],
 ];
