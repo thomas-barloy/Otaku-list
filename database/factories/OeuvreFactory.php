@@ -18,15 +18,21 @@ class OeuvreFactory extends Factory
     public function definition(): array
     {
         return [
-            'titre' => fake()->sentence(3),
-            'type' => fake()->randomElement(['anime', 'manga']),
-            'annee' => fake()->numberBetween(1990, 2026),
-            'status' => fake()->randomElement(['en_cours', 'termine', 'a_venir']),
-            'nb_episodes_tomes' => fake()->optional()->numberBetween(1, 500),
-            'studio' => fake()->company(),
+            'titre_original' => ucfirst(fake()->words(3, true)),
+            'titre_francais' => ucfirst(fake()->words(3, true)),
+            'type' => fake()->randomElement(Oeuvre::TYPES),
+            'genre' => implode(', ', fake()->randomElements(
+                ['Action', 'Aventure', 'Comédie', 'Drame', 'Fantasy', 'Science-fiction', 'Romance', 'Mystère'],
+                2
+            )),
+            'auteur' => fake()->name(),
+            'annee_parution' => fake()->numberBetween(1980, 2026),
+            'statut' => fake()->randomElement(Oeuvre::STATUTS),
+            'studio_animation' => fake()->company(),
+            'nombre_tomes' => fake()->optional()->numberBetween(1, 120),
+            'nombre_episodes' => fake()->optional()->numberBetween(1, 500),
+            'description' => fake()->paragraph(),
             'image' => null,
-            'synopsis' => fake()->paragraph(),
-            'note' => fake()->randomFloat(2, 0, 5),
         ];
     }
 }
