@@ -1,53 +1,50 @@
-@extends('layouts.app')
+<x-layout.app :title="$oeuvre->titre.' - Otaku List'">
+    @php
+        $details = array_filter([
+            'Titre original' => $oeuvre->titre_original,
+            'Type' => $oeuvre->type,
+            'Genre' => $oeuvre->genre,
+            'Auteur' => $oeuvre->auteur,
+            'Année de parution' => $oeuvre->annee_parution,
+            'Statut' => $oeuvre->statut ? str_replace('_', ' ', $oeuvre->statut) : null,
+            "Studio d'animation" => $oeuvre->studio_animation,
+            'Nombre de tomes' => $oeuvre->nombre_tomes,
+            "Nombre d'épisodes" => $oeuvre->nombre_episodes,
+        ], fn ($valeur) => filled($valeur));
+    @endphp
 
-@section('content')
-    <div class="container py-4">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card shadow-sm">
-                    <!-- Affichage de l'image ou d'une image par défaut -->
-                    @if(!empty($oeuvre->image))
-                        <img src="{{ asset('storage/' . $oeuvre->image) }}" class="card-img-top" alt="{{ $oeuvre->title }}" style="max-height: 400px; object-fit: cover;">
-                    @else
-                        <img src="{{ asset('images/default-oeuvre.png') }}" class="card-img-top" alt="Image par défaut" style="max-height: 400px; object-fit: cover;">
-                    @endif
+    <div class="mx-auto max-w-4xl py-6">
+        <div class="auth-card">
+            <div class="grid gap-8 md:grid-cols-[2fr_3fr]">
+                {{-- Média de l'œuvre (image par défaut si le champ image est vide) --}}
+                <img src="{{ $oeuvre->image_url }}"
+                     alt="{{ $oeuvre->titre }}"
+                     class="max-h-96 w-full rounded-xl object-cover">
 
-                    <div class="card-body">
-                        <h1 class="card-title h3 mb-3">{{ $oeuvre->title }}</h1>
+                <div>
+                    <h1>{{ $oeuvre->titre }}</h1>
 
-                        <p class="card-text">
-                            <strong>Description :</strong><br>
-                            {{ $oeuvre->description ?? 'Aucune description disponible.' }}
-                        </p>
-
-                        <!-- Ajoutez d'autres champs selon votre structure de base de données (genre, auteur, année, etc.) -->
-
-                        <div class="d-flex justify-content-between align-items-center mt-4">
-                            <a href="{{ route('oeuvres.index') }}" class="btn btn-secondary">
-                                <i class="fas fa-arrow-left"></i> Retour à la liste
-                            </a>
-
-                            <div class="btn-group">
-                                @can('update', $oeuvre)
-                                    <a href="{{ route('oeuvres.edit', $oeuvre->id) }}" class="btn btn-warning">
-                                        <i class="fas fa-edit"></i> Modifier
-                                    </a>
-                                @endcan
-
-                                @can('delete', $oeuvre)
-                                    <form action="{{ route('oeuvres.destroy', $oeuvre->id) }}" method="POST" class="ms-2" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette œuvre ?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger">
-                                            <i class="fas fa-trash"></i> Supprimer
-                                        </button>
-                                    </form>
-                                @endcan
+                    <dl class="grid gap-y-3">
+                        @foreach ($details as $libelle => $valeur)
+                            <div>
+                                <dt class="profil-label">{{ $libelle }}</dt>
+                                <dd>{{ $valeur }}</dd>
                             </div>
-                        </div>
-                    </div>
+                        @endforeach
+                    </dl>
                 </div>
+            </div>
+
+            <div class="mt-8">
+                <h2 class="mb-2 text-xl font-bold">Description</h2>
+                <p class="whitespace-pre-line leading-relaxed text-[#a1a1b5]">{{ $oeuvre->description ?? 'Aucune description disponible.' }}</p>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-start justify-between gap-4">
+                <a href="{{ route('oeuvres.index') }}" class="btn btn-secondary">
+                    <i class="fa-solid fa-arrow-left"></i> Retour à la liste
+                </a>
             </div>
         </div>
     </div>
-@endsection
+</x-layout.app>
