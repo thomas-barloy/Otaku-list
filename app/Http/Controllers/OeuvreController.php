@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
 
 class OeuvreController extends Controller
 {
@@ -82,6 +83,34 @@ class OeuvreController extends Controller
     }
 
     /**
+     * Affiche le formulaire de modification d'une œuvre.
+     */
+    public function edit(Oeuvre $oeuvre): View
+    {
+        return view('oeuvres.edit', compact('oeuvre'));
+    }
+
+    /**
+     * Met à jour une œuvre.
+     */
+    public function update(Request $request, Oeuvre $oeuvre): RedirectResponse
+    {
+        $donnees = $this->valider($request);
+
+        // Nouvelle image : on remplace l'ancienne sur le disque
+        if ($image = $this->stockerImage($request)) {
+            $this->supprimerImage($oeuvre);
+            $donnees['image'] = $image;
+        }
+
+        $oeuvre->update($donnees);
+
+        return redirect()
+            ->route('oeuvres.index')
+            ->with('success', "L'œuvre « {$oeuvre->titre} » a été mise à jour avec succès.");
+    }
+
+    /**
      * Règles de validation communes à la création et à la modification.
      * Le fichier image est volontairement retiré du résultat : il est traité à part.
      *
@@ -117,5 +146,15 @@ class OeuvreController extends Controller
         return $request->hasFile('image')
             ? $request->file('image')->store('oeuvres', 'public')
             : null;
+    }
+
+    /**
+     * Supprime du disque l'image d'une œuvre, si elle en a une.
+     */
+    private function supprimerImage(Oeuvre $oeuvre): void
+    {
+        if ($oeuvre->image) {
+            Storage::disk('public')->delete($oeuvre->image);
+        }
     }
 }
