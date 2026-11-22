@@ -111,6 +111,21 @@ class OeuvreController extends Controller
     }
 
     /**
+     * Supprime une œuvre (et son image).
+     */
+    public function destroy(Oeuvre $oeuvre): RedirectResponse
+    {
+        $titre = $oeuvre->titre;
+
+        $this->supprimerImage($oeuvre);
+        $oeuvre->delete();
+
+        return redirect()
+            ->route('oeuvres.index')
+            ->with('success', "L'œuvre « {$titre} » a été supprimée avec succès.");
+    }
+
+    /**
      * Règles de validation communes à la création et à la modification.
      * Le fichier image est volontairement retiré du résultat : il est traité à part.
      *

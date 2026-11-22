@@ -22,3 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
     Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
 });
+
+Route::resource('oeuvres', OeuvreController::class)
+    ->except('index')
+    ->middleware('auth');
