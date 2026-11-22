@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Oeuvre;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class OeuvreController extends Controller
@@ -45,14 +46,10 @@ class OeuvreController extends Controller
     }
 
     /**
-     * Affiche les détails d'une œuvre spécifique.
+     * Affiche les détails d'une œuvre.
      */
-    public function show($id)
+    public function show(Oeuvre $oeuvre): View
     {
-        // Récupère l'œuvre ou génère une erreur 404 si elle n'est pas trouvée
-        $oeuvre = Oeuvre::findOrFail($id);
-
-        // Retourne la vue en lui passant l'œuvre
         return view('oeuvres.show', compact('oeuvre'));
     }
 }
