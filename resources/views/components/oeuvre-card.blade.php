@@ -2,8 +2,17 @@
 
 <article class="rounded-lg border bg-white p-4 shadow-sm">
 
+    <a href="{{ route('oeuvres.show', $oeuvre) }}" class="block">
+        <img src="{{ $oeuvre->image_url }}"
+             alt="{{ $oeuvre->titre }}"
+             loading="lazy"
+             class="mb-4 h-48 w-full rounded-xl object-cover">
+    </a>
+
     <h2 class="text-lg font-semibold">
-        {{ $oeuvre->titre_francais ?? $oeuvre->titre_original }}
+        <a href="{{ route('oeuvres.show', $oeuvre) }}" class="hover:text-pink-400">
+            {{ $oeuvre->titre }}
+        </a>
     </h2>
 
     <p class="text-sm text-gray-500">

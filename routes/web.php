@@ -12,6 +12,10 @@ Route::view('/presentation', 'presentation')->name('presentation');
 
 Route::get('/oeuvres', [OeuvreController::class, 'index'])->name('oeuvres.index');
 
+Route::resource('oeuvres', OeuvreController::class)
+    ->only(['show'])
+    ->middleware('auth');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
