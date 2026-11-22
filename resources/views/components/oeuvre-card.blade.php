@@ -47,4 +47,6 @@
         </p>
     @endif
 
+    <x-oeuvre-actions :oeuvre="$oeuvre" class="mt-4"/>
+
 </article>
