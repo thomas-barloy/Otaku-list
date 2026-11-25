@@ -6,6 +6,7 @@
 
             <x-oeuvre-form
                 :oeuvre="$oeuvre"
+                :studios="$studios"
                 :action="route('oeuvres.update', $oeuvre)"
                 method="PUT"
                 submit="Mettre à jour"

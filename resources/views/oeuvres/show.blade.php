@@ -7,7 +7,7 @@
             'Auteur' => $oeuvre->auteur,
             'Année de parution' => $oeuvre->annee_parution,
             'Statut' => $oeuvre->statut ? str_replace('_', ' ', $oeuvre->statut) : null,
-            "Studio d'animation" => $oeuvre->studio_animation,
+            "Studio d'animation" => $oeuvre->studio?->nom,
             'Nombre de tomes' => $oeuvre->nombre_tomes,
             "Nombre d'épisodes" => $oeuvre->nombre_episodes,
         ], fn ($valeur) => filled($valeur));
@@ -16,7 +16,7 @@
     <div class="mx-auto max-w-4xl py-6">
         <div class="auth-card">
             <div class="grid gap-8 md:grid-cols-[2fr_3fr]">
-                {{-- Média de l'œuvre (image par défaut si le champ image est vide) --}}
+                {{-- Média de l'œuvre (fichier local, URL externe ou image par défaut) --}}
                 <img src="{{ $oeuvre->image_url }}"
                      alt="{{ $oeuvre->titre }}"
                      class="max-h-96 w-full rounded-xl object-cover">
