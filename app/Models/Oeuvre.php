@@ -26,7 +26,7 @@ class Oeuvre extends Model
         'auteur',
         'annee_parution',
         'statut',
-        'studio_animation',
+        'studio_id',
         'nombre_tomes',
         'nombre_episodes',
         'description',
@@ -60,5 +60,10 @@ class Oeuvre extends Model
     public function ofStatus(Builder $query, ?string $status): Builder
     {
         return $query->when($status, fn (Builder $q, string $s) => $q->where('statut', $s));
+    }
+
+    public function studio(): BelongsTo
+    {
+        return $this->belongsTo(Studio::class);
     }
 }
