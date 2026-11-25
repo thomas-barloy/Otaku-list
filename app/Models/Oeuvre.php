@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Oeuvre extends Model
 {
@@ -26,7 +28,7 @@ class Oeuvre extends Model
         'auteur',
         'annee_parution',
         'statut',
-        'studio_animation',
+        'studio_id',
         'nombre_tomes',
         'nombre_episodes',
         'description',
@@ -42,6 +44,11 @@ class Oeuvre extends Model
         ];
     }
 
+    public function studio(): BelongsTo
+    {
+        return $this->belongsTo(Studio::class);
+    }
+
     protected function titre(): Attribute
     {
         return Attribute::get(fn () => $this->titre_francais ?: $this->titre_original);
@@ -49,11 +56,17 @@ class Oeuvre extends Model
 
     protected function imageUrl(): Attribute
     {
-        return Attribute::get(
-            fn () => $this->image
-                ? asset('storage/'.$this->image)
-                : asset(self::IMAGE_PAR_DEFAUT)
-        );
+        return Attribute::get(function () {
+            if (! $this->image) {
+                return asset(self::IMAGE_PAR_DEFAUT);
+            }
+
+            if (Str::startsWith($this->image, ['http://', 'https://'])) {
+                return $this->image;
+            }
+
+            return asset('storage/'.$this->image);
+        });
     }
 
     #[Scope]

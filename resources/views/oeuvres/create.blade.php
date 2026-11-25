@@ -5,6 +5,7 @@
             <p class="auth-text">Renseignez les informations de l'œuvre à ajouter au catalogue.</p>
 
             <x-oeuvre-form
+                :studios="$studios"
                 :action="route('oeuvres.store')"
                 submit="Ajouter l'œuvre"
                 :cancel="route('oeuvres.index')"/>

@@ -1,5 +1,6 @@
 @props([
     'oeuvre' => null,
+    'studios' => collect(),
     'action',
     'method' => 'POST',
     'submit' => 'Enregistrer',
@@ -71,7 +72,7 @@
             </div>
         </div>
 
-        {{-- Auteur & Studio d'animation --}}
+        {{-- Auteur & Studio --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
                 <x-label class="mb-2" for="auteur" value="Auteur"/>
@@ -79,9 +80,16 @@
             </div>
 
             <div>
-                <x-label class="mb-2" for="studio_animation" value="Studio d'animation"/>
-                <x-input id="studio_animation" type="text" name="studio_animation"
-                         :value="old('studio_animation', $oeuvre?->studio_animation)"/>
+                <x-label class="mb-2" for="studio_id" value="Studio d'animation"/>
+                <select id="studio_id" name="studio_id" class="block w-full">
+                    <option value="">-- Aucun studio --</option>
+                    @foreach ($studios as $studio)
+                        <option value="{{ $studio->id }}"
+                            @selected((string) old('studio_id', $oeuvre?->studio_id) === (string) $studio->id)>
+                            {{ $studio->nom }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
         </div>
 
@@ -107,13 +115,19 @@
                       class="block w-full">{{ old('description', $oeuvre?->description) }}</textarea>
         </div>
 
-        {{-- Image --}}
+        {{-- Image locale ou URL externe --}}
         <div>
-            <x-label class="mb-2" for="image" value="Image (JPG, PNG ou WebP, 2 Mo max)"/>
+            <x-label class="mb-2" for="image" value="Image locale (JPG, PNG ou WebP, 2 Mo max)"/>
             @if ($oeuvre?->image)
                 <img src="{{ $oeuvre->image_url }}" alt="Image actuelle" class="mb-3 h-32 rounded-lg object-cover">
             @endif
             <input id="image" type="file" name="image" accept="image/png,image/jpeg,image/webp" class="block w-full">
+        </div>
+
+        <div>
+            <x-label class="mb-2" for="image_url" value="Ou URL externe du média"/>
+            <x-input id="image_url" type="url" name="image_url" placeholder="https://..."
+                     :value="old('image_url', $oeuvre && \Illuminate\Support\Str::startsWith($oeuvre->image ?? '', ['http://', 'https://']) ? $oeuvre->image : '')"/>
         </div>
 
         {{-- Boutons d'action --}}
