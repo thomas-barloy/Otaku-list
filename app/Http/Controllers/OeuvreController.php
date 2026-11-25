@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Oeuvre;
+use App\Models\Studio;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class OeuvreController extends Controller
@@ -21,8 +23,9 @@ class OeuvreController extends Controller
             ? ($request->query('status') ?: null)
             : ($request->cookie('status') ?: null);
 
-        // Récupération des œuvres avec filtrage par statut
+        // Récupération des œuvres avec filtrage par statut et studio
         $oeuvres = Oeuvre::query()
+            ->with('studio')
             ->ofStatus($status)
             ->orderBy('titre_francais', 'asc')
             ->get();
@@ -55,6 +58,11 @@ class OeuvreController extends Controller
     {
         $this->authorize('view', $oeuvre);
 
+        $oeuvre->load([
+            'studio',
+            'episodes' => fn ($query) => $query->orderBy('numero'),
+        ]);
+
         return view('oeuvres.show', compact('oeuvre'));
     }
 
@@ -65,7 +73,9 @@ class OeuvreController extends Controller
     {
         $this->authorize('create', Oeuvre::class);
 
-        return view('oeuvres.create');
+        $studios = Studio::orderBy('nom')->get();
+
+        return view('oeuvres.create', compact('studios'));
     }
 
     /**
@@ -79,6 +89,8 @@ class OeuvreController extends Controller
 
         if ($image = $this->stockerImage($request)) {
             $donnees['image'] = $image;
+        } elseif ($request->filled('image_url')) {
+            $donnees['image'] = $request->string('image_url')->toString();
         }
 
         $oeuvre = Oeuvre::create($donnees);
@@ -95,7 +107,9 @@ class OeuvreController extends Controller
     {
         $this->authorize('update', $oeuvre);
 
-        return view('oeuvres.edit', compact('oeuvre'));
+        $studios = Studio::orderBy('nom')->get();
+
+        return view('oeuvres.edit', compact('oeuvre', 'studios'));
     }
 
     /**
@@ -107,10 +121,14 @@ class OeuvreController extends Controller
 
         $donnees = $this->valider($request);
 
-        // Nouvelle image : on remplace l'ancienne sur le disque
         if ($image = $this->stockerImage($request)) {
+            // Nouvelle image locale : on supprime l'ancienne si elle était locale
             $this->supprimerImage($oeuvre);
             $donnees['image'] = $image;
+        } elseif ($request->filled('image_url')) {
+            // URL externe saisie : si l'ancienne image était locale, on la nettoie
+            $this->supprimerImage($oeuvre);
+            $donnees['image'] = $request->string('image_url')->toString();
         }
 
         $oeuvre->update($donnees);
@@ -121,7 +139,7 @@ class OeuvreController extends Controller
     }
 
     /**
-     * Supprime une œuvre (et son image).
+     * Supprime une œuvre (et son image si elle est stockée localement).
      */
     public function destroy(Oeuvre $oeuvre): RedirectResponse
     {
@@ -139,7 +157,6 @@ class OeuvreController extends Controller
 
     /**
      * Règles de validation communes à la création et à la modification.
-     * Le fichier image est volontairement retiré du résultat : il est traité à part.
      *
      * @return array<string, mixed>
      */
@@ -153,14 +170,15 @@ class OeuvreController extends Controller
             'auteur' => ['nullable', 'string', 'max:255'],
             'annee_parution' => ['nullable', 'integer', 'between:1900,'.((int) date('Y') + 5)],
             'statut' => ['required', Rule::in(Oeuvre::STATUTS)],
-            'studio_animation' => ['nullable', 'string', 'max:255'],
+            'studio_id' => ['nullable', 'integer', 'exists:studios,id'],
             'nombre_tomes' => ['nullable', 'integer', 'min:1', 'max:65535'],
             'nombre_episodes' => ['nullable', 'integer', 'min:1', 'max:65535'],
             'description' => ['nullable', 'string', 'max:5000'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image_url' => ['nullable', 'url', 'max:2048'],
         ]);
 
-        unset($donnees['image']);
+        unset($donnees['image'], $donnees['image_url']);
 
         return $donnees;
     }
@@ -176,11 +194,11 @@ class OeuvreController extends Controller
     }
 
     /**
-     * Supprime du disque l'image d'une œuvre, si elle en a une.
+     * Supprime du disque l'image d'une œuvre uniquement si c'est un fichier local (pas une URL externe).
      */
     private function supprimerImage(Oeuvre $oeuvre): void
     {
-        if ($oeuvre->image) {
+        if ($oeuvre->image && ! Str::startsWith($oeuvre->image, ['http://', 'https://'])) {
             Storage::disk('public')->delete($oeuvre->image);
         }
     }
