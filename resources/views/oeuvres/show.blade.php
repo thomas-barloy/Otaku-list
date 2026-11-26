@@ -7,19 +7,28 @@
             'Auteur' => $oeuvre->auteur,
             'Année de parution' => $oeuvre->annee_parution,
             'Statut' => $oeuvre->statut ? str_replace('_', ' ', $oeuvre->statut) : null,
-            "Studio d'animation" => $oeuvre->studio?->nom,
             'Nombre de tomes' => $oeuvre->nombre_tomes,
             "Nombre d'épisodes" => $oeuvre->nombre_episodes,
         ], fn ($valeur) => filled($valeur));
+
+        $estUrlExterne = filled($oeuvre->image) && \Illuminate\Support\Str::startsWith($oeuvre->image, ['http://', 'https://']);
     @endphp
 
     <div class="mx-auto max-w-4xl py-6">
         <div class="auth-card">
             <div class="grid gap-8 md:grid-cols-[2fr_3fr]">
                 {{-- Média de l'œuvre (fichier local, URL externe ou image par défaut) --}}
-                <img src="{{ $oeuvre->image_url }}"
-                     alt="{{ $oeuvre->titre }}"
-                     class="max-h-96 w-full rounded-xl object-cover">
+                <div>
+                    <img src="{{ $oeuvre->image_url }}"
+                         alt="{{ $oeuvre->titre }}"
+                         class="max-h-96 w-full rounded-xl object-cover">
+
+                    @if ($estUrlExterne)
+                        <p class="mt-2 truncate text-xs text-[#a1a1b5]">
+                            Source externe : <a href="{{ $oeuvre->image }}" target="_blank" rel="noopener" class="underline">{{ $oeuvre->image }}</a>
+                        </p>
+                    @endif
+                </div>
 
                 <div>
                     <h1>{{ $oeuvre->titre }}</h1>
@@ -32,12 +41,23 @@
                             </div>
                         @endforeach
                     </dl>
+
+                    <div class="mt-4">
+                        <span class="profil-label mb-2 block">Studio</span>
+                        <x-studio :studio="$oeuvre->studio"/>
+                    </div>
                 </div>
             </div>
 
             <div class="mt-8">
                 <h2 class="mb-2 text-xl font-bold">Description</h2>
-                <p class="whitespace-pre-line leading-relaxed text-[#a1a1b5]">{{ $oeuvre->description ?? 'Aucune description disponible.' }}</p>
+                <p class="whitespace-pre-line leading-relaxed text-[#a1a1b5]">
+                    {{ $oeuvre->description ?? 'Aucune description disponible.' }}
+                </p>
+            </div>
+
+            <div class="mt-8">
+                <x-episode-list :oeuvre="$oeuvre" :episodes="$oeuvre->episodes"/>
             </div>
 
             <div class="mt-8 flex flex-wrap items-start justify-between gap-4">
