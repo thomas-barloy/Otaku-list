@@ -2,23 +2,19 @@
 
 namespace Database\Factories;
 
-use App\Models\Studio;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Studio>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Studio>
  */
 class StudioFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            //
+            'nom' => fake()->unique()->company().' Animation',
+            'pays' => fake()->randomElement(['Japon', 'France', 'Corée du Sud', 'États-Unis']),
+            'annee_creation' => fake()->numberBetween(1975, 2022),
         ];
     }
 }

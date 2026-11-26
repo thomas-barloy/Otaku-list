@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Oeuvre extends Model
 {
@@ -73,5 +74,9 @@ class Oeuvre extends Model
     public function ofStatus(Builder $query, ?string $status): Builder
     {
         return $query->when($status, fn (Builder $q, string $s) => $q->where('statut', $s));
+    }
+    public function episodes(): HasMany
+    {
+        return $this->hasMany(Episode::class);
     }
 }
