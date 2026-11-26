@@ -19,24 +19,24 @@ class EpisodePolicy
 
     public function create(User $user): bool
     {
-        return in_array($user->role, ['contributeur', 'admin'], true);
+        return $user->hasRole(User::ROLE_CONTRIBUTEUR, User::ROLE_ADMINISTRATEUR);
     }
 
     public function update(User $user, Episode $episode): bool
     {
-        if ($user->role === 'admin') {
+        if ($user->hasRole(User::ROLE_ADMINISTRATEUR)) {
             return true;
         }
 
-        return $user->role === 'contributeur' && $episode->user_id === $user->id;
+        return $user->hasRole(User::ROLE_CONTRIBUTEUR) && $episode->user_id === $user->id;
     }
 
     public function delete(User $user, Episode $episode): bool
     {
-        if ($user->role === 'admin') {
+        if ($user->hasRole(User::ROLE_ADMINISTRATEUR)) {
             return true;
         }
 
-        return $user->role === 'contributeur' && $episode->user_id === $user->id;
+        return $user->hasRole(User::ROLE_CONTRIBUTEUR) && $episode->user_id === $user->id;
     }
 }
