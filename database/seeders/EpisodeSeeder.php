@@ -12,11 +12,15 @@ class EpisodeSeeder extends Seeder
     public function run(): void
     {
         $oeuvres = Oeuvre::all();
-        $contributeurId = User::where('role', 'contributeur')->value('id')
+        $contributeurId = User::where('role', User::ROLE_CONTRIBUTEUR)->value('id')
             ?? User::inRandomOrder()->value('id');
 
         foreach ($oeuvres as $oeuvre) {
-            $nbEpisodes = rand(3, 6);
+            if (! $oeuvre->nombre_episodes || $oeuvre->nombre_episodes < 1) {
+                continue;
+            }
+
+            $nbEpisodes = $oeuvre->nombre_episodes;
 
             for ($numero = 1; $numero <= $nbEpisodes; $numero++) {
                 Episode::firstOrCreate(
