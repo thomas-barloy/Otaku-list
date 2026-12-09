@@ -16,7 +16,13 @@ class ProfilController extends Controller
      */
     public function show(Request $request): View
     {
-        return view('profil.show', ['user' => $request->user()]);
+        $user = $request->user();
+
+        return view('profil.show', [
+            'user' => $user,
+            'lectures' => LectureController::lecturesDe($user),
+            'oeuvresDisponibles' => LectureController::oeuvresDisponiblesPour($user),
+        ]);
     }
 
     /**

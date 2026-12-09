@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EpisodeController;
+use App\Http\Controllers\LectureController;
 use App\Http\Controllers\OeuvreController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +30,11 @@ Route::middleware('auth')->group(function () {
         ->name('oeuvres.episodes.update');
     Route::delete('/oeuvres/{oeuvre}/episodes/{episode}', [EpisodeController::class, 'destroy'])
         ->name('oeuvres.episodes.destroy');
+
+    // Lectures (table pivot users <-> oeuvres, clé composée)
+    Route::post('/lectures', [LectureController::class, 'store'])->name('lectures.store');
+    Route::put('/lectures/{user}/{oeuvre}', [LectureController::class, 'update'])->name('lectures.update');
+    Route::delete('/lectures/{user}/{oeuvre}', [LectureController::class, 'destroy'])->name('lectures.destroy');
 });
 
 Route::get('/oeuvres/{oeuvre}/episodes/{episode}', [EpisodeController::class, 'show'])
