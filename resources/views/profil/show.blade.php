@@ -29,4 +29,10 @@
             </div>
         </div>
     </div>
+
+    <div class="mx-auto mt-8 max-w-4xl">
+        <div class="auth-card">
+            <x-liste-lectures :lectures="$lectures" :oeuvres-disponibles="$oeuvresDisponibles"/>
+        </div>
+    </div>
 </x-layout.app>
