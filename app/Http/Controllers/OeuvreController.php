@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Genre;
 use App\Models\Oeuvre;
 use App\Models\Studio;
 use Illuminate\Contracts\View\View;
@@ -25,7 +26,7 @@ class OeuvreController extends Controller
 
         // Récupération des œuvres avec filtrage par statut et studio
         $oeuvres = Oeuvre::query()
-            ->with('studio')
+            ->with(['studio', 'genres'])
             ->ofStatus($status)
             ->orderBy('titre_francais', 'asc')
             ->get();
@@ -60,6 +61,7 @@ class OeuvreController extends Controller
 
         $oeuvre->load([
             'studio',
+            'genres',
             'episodes' => fn ($query) => $query->orderBy('numero'),
         ]);
 
@@ -74,8 +76,9 @@ class OeuvreController extends Controller
         $this->authorize('create', Oeuvre::class);
 
         $studios = Studio::orderBy('nom')->get();
+        $genres = Genre::orderBy('nom')->get();
 
-        return view('oeuvres.create', compact('studios'));
+        return view('oeuvres.create', compact('studios', 'genres'));
     }
 
     /**
@@ -94,6 +97,7 @@ class OeuvreController extends Controller
         }
 
         $oeuvre = Oeuvre::create($donnees);
+        $oeuvre->genres()->sync($request->input('genres', []));
 
         return redirect()
             ->route('oeuvres.index')
@@ -108,8 +112,10 @@ class OeuvreController extends Controller
         $this->authorize('update', $oeuvre);
 
         $studios = Studio::orderBy('nom')->get();
+        $genres = Genre::orderBy('nom')->get();
+        $oeuvre->load('genres');
 
-        return view('oeuvres.edit', compact('oeuvre', 'studios'));
+        return view('oeuvres.edit', compact('oeuvre', 'studios', 'genres'));
     }
 
     /**
@@ -132,6 +138,7 @@ class OeuvreController extends Controller
         }
 
         $oeuvre->update($donnees);
+        $oeuvre->genres()->sync($request->input('genres', []));
 
         return redirect()
             ->route('oeuvres.index')
@@ -166,7 +173,8 @@ class OeuvreController extends Controller
             'titre_original' => ['required', 'string', 'max:255'],
             'titre_francais' => ['nullable', 'string', 'max:255'],
             'type' => ['required', 'string', 'max:100'],
-            'genre' => ['nullable', 'string', 'max:255'],
+            'genres' => ['nullable', 'array'],
+            'genres.*' => ['integer', 'exists:genres,id'],
             'auteur' => ['nullable', 'string', 'max:255'],
             'annee_parution' => ['nullable', 'integer', 'between:1900,'.((int) date('Y') + 5)],
             'statut' => ['required', Rule::in(Oeuvre::STATUTS)],
@@ -178,7 +186,8 @@ class OeuvreController extends Controller
             'image_url' => ['nullable', 'url', 'max:2048'],
         ]);
 
-        unset($donnees['image'], $donnees['image_url']);
+        // Les genres passent par la table pivot (sync), pas par la table oeuvres
+        unset($donnees['image'], $donnees['image_url'], $donnees['genres']);
 
         return $donnees;
     }

@@ -3,7 +3,6 @@
         $details = array_filter([
             'Titre original' => $oeuvre->titre_original,
             'Type' => $oeuvre->type,
-            'Genre' => $oeuvre->genre,
             'Auteur' => $oeuvre->auteur,
             'Année de parution' => $oeuvre->annee_parution,
             'Statut' => $oeuvre->statut ? str_replace('_', ' ', $oeuvre->statut) : null,
@@ -41,6 +40,11 @@
                             </div>
                         @endforeach
                     </dl>
+
+                    <div class="mt-4">
+                        <span class="profil-label mb-2 block">Genres</span>
+                        <x-genre-badges :genres="$oeuvre->genres"/>
+                    </div>
 
                     <div class="mt-4">
                         <span class="profil-label mb-2 block">Studio</span>
