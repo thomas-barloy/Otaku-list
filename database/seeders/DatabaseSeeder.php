@@ -19,6 +19,10 @@ class DatabaseSeeder extends Seeder
             StudioSeeder::class,
             OeuvreSeeder::class,
             EpisodeSeeder::class,
+            GenreSeeder::class,
+            GenreOeuvreSeeder::class,
+            AvisSeeder::class,
+            LectureSeeder::class,
         ]);
     }
 }
