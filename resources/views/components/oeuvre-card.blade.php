@@ -23,9 +23,7 @@
         {{ $oeuvre->studio_animation ?? 'Studio inconnu' }}
     </p>
 
-    <p class="text-sm">
-        Genre : {{ $oeuvre->genre ?? 'Non renseigné' }}
-    </p>
+    <x-genre-badges :genres="$oeuvre->genres" class="my-2"/>
 
     <p class="text-sm">
         Auteur : {{ $oeuvre->auteur ?? 'Non renseigné' }}
