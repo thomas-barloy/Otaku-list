@@ -65,7 +65,9 @@ class OeuvreController extends Controller
             'episodes' => fn ($query) => $query->orderBy('numero'),
         ]);
 
-        return view('oeuvres.show', compact('oeuvre'));
+        $avis = AvisController::avisDeLOeuvre($oeuvre);
+
+        return view('oeuvres.show', compact('oeuvre', 'avis'));
     }
 
     /**

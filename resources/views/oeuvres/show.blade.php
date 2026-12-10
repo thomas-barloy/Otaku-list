@@ -64,6 +64,10 @@
                 <x-episode-list :oeuvre="$oeuvre" :episodes="$oeuvre->episodes"/>
             </div>
 
+            <div class="mt-8" id="avis">
+                <x-liste-avis :avis="$avis" :oeuvre="$oeuvre"/>
+            </div>
+
             <div class="mt-8 flex flex-wrap items-start justify-between gap-4">
                 <a href="{{ route('oeuvres.index') }}" class="btn btn-secondary">
                     <i class="fa-solid fa-arrow-left"></i> Retour à la liste
