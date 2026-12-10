@@ -1,38 +1,55 @@
-<x-layout.app title="Mon profil - Otaku List">
-    <div class="mx-auto max-w-2xl">
-        <div class="auth-card">
-            <h1>Mon profil</h1>
+@props([
+    'lectures',
+    'oeuvresDisponibles', // œuvres pas encore suivies : alimentent le formulaire d'ajout
+    'titre' => 'Mes lectures',
+])
 
-            <dl class="grid gap-y-4">
-                <div>
-                    <dt class="profil-label">Prénom</dt>
-                    <dd>{{ $user->prenom ?: '—' }}</dd>
-                </div>
-                <div>
-                    <dt class="profil-label">Nom</dt>
-                    <dd>{{ $user->nom ?: '—' }}</dd>
-                </div>
-                <div>
-                    <dt class="profil-label">Adresse e-mail</dt>
-                    <dd>{{ $user->email }}</dd>
-                </div>
-                <div>
-                    <dt class="profil-label">Membre depuis</dt>
-                    <dd>{{ $user->created_at?->translatedFormat('j F Y') }}</dd>
-                </div>
-            </dl>
+<section>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-xl font-bold">{{ $titre }} ({{ $lectures->count() }})</h2>
 
-            <div class="mt-8">
-                <a href="{{ route('profil.edit') }}" class="auth-link">
-                    <i class="fa-solid fa-pen-to-square"></i> Modifier mon profil
-                </a>
-            </div>
-        </div>
+        @can('create', \App\Models\Lecture::class)
+            @if ($oeuvresDisponibles->isNotEmpty())
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('lecture-ajout').showModal()">
+                    <i class="fa-solid fa-plus"></i> Ajouter une lecture
+                </button>
+            @endif
+        @endcan
     </div>
 
-    <div class="mx-auto mt-8 max-w-4xl">
-        <div class="auth-card">
-            <x-liste-lectures :lectures="$lectures" :oeuvres-disponibles="$oeuvresDisponibles"/>
+    @if ($lectures->isEmpty())
+        <p class="text-sm text-[#a1a1b5]">Vous ne suivez encore aucune œuvre.</p>
+    @else
+        <div class="grid gap-3">
+            @foreach ($lectures as $lecture)
+                <x-lecture-card :lecture="$lecture"/>
+            @endforeach
         </div>
-    </div>
-</x-layout.app>
+    @endif
+
+    @can('create', \App\Models\Lecture::class)
+        @if ($oeuvresDisponibles->isNotEmpty())
+            <x-modal id="lecture-ajout" title="Ajouter une lecture">
+                <form method="POST" action="{{ route('lectures.store') }}" class="grid gap-4">
+                    @csrf
+                    <div>
+                        <x-label class="mb-2" for="lecture-ajout-oeuvre" value="Œuvre"/>
+                        <select id="lecture-ajout-oeuvre" name="oeuvre_id" class="block w-full" required>
+                            @foreach ($oeuvresDisponibles as $oeuvre)
+                                <option value="{{ $oeuvre->id }}" @selected((int) old('oeuvre_id') === $oeuvre->id)>
+                                    {{ $oeuvre->titre }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <x-lecture-form prefix="lecture-ajout"/>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn">Ajouter</button>
+                    </div>
+                </form>
+            </x-modal>
+        @endif
+    @endcan
+</section>
