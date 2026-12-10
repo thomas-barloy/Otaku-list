@@ -22,6 +22,7 @@ class ProfilController extends Controller
             'user' => $user,
             'lectures' => LectureController::lecturesDe($user),
             'oeuvresDisponibles' => LectureController::oeuvresDisponiblesPour($user),
+            'avis' => AvisController::avisDeLUtilisateur($user),
         ]);
     }
 

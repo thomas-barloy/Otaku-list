@@ -3,9 +3,11 @@
 @section('title', 'Page de contact')
 
 @section('content')
-    <h1>Contactez nous</h1>
-    <p>voila euh hésitez pas a nous contactader merci de votre lecture</p>
-    <div class="space-y-4 my-6">
+    <div class="page-intro">
+        <h1>Contactez nous</h1>
+        <p>voila euh hésitez pas a nous contactader merci de votre lecture</p>
+    </div>
+    <div class="my-6 max-w-3xl space-y-4">
         <!-- Message de Succès -->
         <x-partials.alert type="success" title="Opération réussie !" dismissible>
             Votre message a bien été envoyé.

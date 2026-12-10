@@ -1,58 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Otaku List
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web de gestion d'animes et de mangas, réalisée en Laravel dans le cadre de la ressource **R3.01 – Développement web** (BUT Informatique, 2ᵉ année).
 
-## About Laravel
+Otaku List permet de consulter un catalogue d'œuvres (animes, mangas…), leurs épisodes, leurs genres et leur studio, de suivre ses propres lectures et de publier des avis notés.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Équipe
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Thomas Barloy
+- Maxence Beauvais
+- Kevin Dubreucq
+- Lucas Vanstraceele
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fonctionnalités
 
-## Learning Laravel
+### Catalogue des œuvres
+- Liste des œuvres sous forme de cartes, avec **filtre par statut**.
+- Fiche détaillée de chaque œuvre : image (fichier local ou URL externe), titre original, type, auteur, année, statut, nombre de tomes et d'épisodes, description, **genres** et **studio**.
+- Création, modification et suppression des œuvres (contributeurs et administrateurs), avec sélection des genres.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Épisodes
+- Liste des épisodes sur la fiche d'une œuvre et page de détail de chaque épisode.
+- Ajout, modification et suppression des épisodes.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Lectures (suivi personnel)
+- Dans son profil, chaque utilisateur suit ses œuvres avec un statut : **En cours**, **Terminé** ou **À voir**, et une note personnelle.
+- Ajout, modification et suppression via des fenêtres modales.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Avis
+- Sur la fiche d'une œuvre, la section « Avis des lecteurs » affiche les avis et la **note moyenne** en étoiles.
+- Un utilisateur connecté peut publier **un avis par œuvre** (titre, note de 1 à 5, commentaire) avec le bouton « Donner mon avis ».
+- Les avis de l'utilisateur sont aussi listés dans son profil.
 
-## Agentic Development
+### Comptes utilisateurs
+- Inscription, connexion, mot de passe oublié et réinitialisation (Laravel Fortify).
+- Page de profil (prénom, nom, e-mail, date d'inscription) et modification du profil et du mot de passe.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Interface
+- Thème sombre, en-tête fixe avec mise en évidence de la page courante, menu utilisateur déroulant.
+- Messages de confirmation et d'erreur (alertes), fenêtres modales de confirmation avant suppression.
+
+## Rôles et droits
+
+| Action | Visiteur | Utilisateur | Contributeur | Administrateur |
+|---|:-:|:-:|:-:|:-:|
+| Voir la liste des œuvres | ✅ | ✅ | ✅ | ✅ |
+| Voir la fiche d'une œuvre | | ✅ | ✅ | ✅ |
+| Créer / modifier / supprimer une œuvre | | | ✅ | ✅ |
+| Ajouter un épisode | | | ✅ | ✅ |
+| Modifier / supprimer un épisode | | | ses épisodes | ✅ |
+| Gérer ses lectures | | ✅ | ✅ | ✅ |
+| Publier un avis (1 par œuvre) | | ✅ | ✅ | ✅ |
+| Modifier / supprimer un avis | | le sien | le sien | ✅ |
+
+Les lectures ne sont visibles que par leur propriétaire ; les avis sont visibles par tous.
+
+## Base de données
+
+Tables principales : `users`, `oeuvres`, `studios`, `episodes`, `genres`.
+
+Relations :
+- **Studio 1 – N Œuvres** et **Œuvre 1 – N Épisodes** ;
+- **Œuvres N – N Genres** via la table pivot `genre_oeuvre` ;
+- **Users N – N Œuvres** via deux tables pivot avec attributs et **clé primaire composée** `(oeuvre_id, user_id)` :
+  - `lectures` (statut, note personnelle) – modèle `Lecture` ;
+  - `avis` (titre, contenu, note de 1 à 5) – modèle `Avis`.
+
+Les modèles `Avis` et `Lecture` héritent de `Pivot`. C'est pourquoi les routes identifient un avis ou une lecture par le couple `{oeuvre}` + `{user}` plutôt que par un `id`.
+
+## Technologies
+
+- PHP 8.3+ / **Laravel 13**, Laravel Fortify (authentification)
+- Blade (composants), **Tailwind CSS 4**, Alpine.js, Font Awesome
+- Vite
+- SQLite (par défaut)
+
+## Installation
+
+Prérequis : PHP 8.3+, Composer, Node.js et npm.
 
 ```bash
-composer require laravel/boost --dev
+git clone https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list.git
+cd projet-otaku-list
 
-php artisan boost:install
+# dépendances, .env, clé d'application, migrations, build des assets
+composer setup
+
+# données de démonstration (utilisateurs, studios, œuvres, épisodes, genres, avis, lectures)
+php artisan db:seed
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Lancer le serveur de développement :
 
-## Contributing
+```bash
+composer dev
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Le site est ensuite accessible sur <http://localhost:8000>.
 
-## Code of Conduct
+Pour repartir d'une base propre : `php artisan migrate:fresh --seed` (⚠️ efface toutes les données).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Comptes de test
 
-## Security Vulnerabilities
+Créés par `UserSeeder` (mot de passe : `password`) :
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| E-mail | Rôle |
+|---|---|
+| `test@example.com` | utilisateur |
+| `contributeur@example.com` | contributeur |
+| `admin@example.com` | administrateur |
 
-## License
+## Tests
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+composer test
+```
+
+## Versions (tags)
+
+Les différentes versions livrées du projet (jalons) sont disponibles ici :
+<https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tags>
