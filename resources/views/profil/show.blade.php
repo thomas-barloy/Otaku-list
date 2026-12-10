@@ -35,4 +35,10 @@
             <x-liste-lectures :lectures="$lectures" :oeuvres-disponibles="$oeuvresDisponibles"/>
         </div>
     </div>
+
+    <div class="mx-auto mt-8 max-w-4xl">
+        <div class="auth-card">
+            <x-liste-avis :avis="$avis" titre="Mes avis" afficher-oeuvre/>
+        </div>
+    </div>
 </x-layout.app>
