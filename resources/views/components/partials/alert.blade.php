@@ -23,7 +23,7 @@
                 <div class="-mx-1.5 -my-1.5">
                     <button @click="show = false"
                             type="button"
-                            class="inline-flex rounded-md p-1.5 {{ $iconClasses }} hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-600 focus:ring-offset-2 focus:ring-offset-gray-50">
+                            class="inline-flex rounded-md bg-transparent p-1.5 {{ $iconClasses }} hover:bg-white/10 focus:outline-none">
                         <span class="sr-only">Fermer</span>
                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd"
