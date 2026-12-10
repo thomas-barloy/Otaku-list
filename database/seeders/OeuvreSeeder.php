@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Oeuvre;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class OeuvreSeeder extends Seeder
 {
@@ -20,7 +21,32 @@ class OeuvreSeeder extends Seeder
                     $oeuvre[$key] = implode(', ', $value);
                 }
             }
+
+            $oeuvre['image'] = $this->copierImage($oeuvre['image'] ?? null);
+
             Oeuvre::create($oeuvre);
         }
+    }
+
+    /**
+     * Copie l'affiche fournie avec le seeder sur le disque public (dossier « oeuvres »,
+     * comme les images envoyées par le formulaire) et renvoie son chemin.
+     */
+    private function copierImage(?string $fichier): ?string
+    {
+        if (! $fichier) {
+            return null;
+        }
+
+        $source = database_path('seeders/data/images/'.$fichier);
+
+        if (! File::exists($source)) {
+            return null;
+        }
+
+        $chemin = 'oeuvres/'.$fichier;
+        Storage::disk('public')->put($chemin, File::get($source));
+
+        return $chemin;
     }
 }

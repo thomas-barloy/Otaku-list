@@ -9,7 +9,8 @@
         "statut": "Terminé",
         "studio_animation": "Wit Studio / MAPPA",
         "nombre_tomes": 34,
-        "nombre_episodes": 89
+        "nombre_episodes": 89,
+        "image": "l-attaque-des-titans.jpg"
     },
     {
         "titre_original": "ONE PIECE",
@@ -21,7 +22,8 @@
         "statut": "En cours",
         "studio_animation": "Toei Animation",
         "nombre_tomes": 110,
-        "nombre_episodes": 1100
+        "nombre_episodes": 1100,
+        "image": "one-piece.jpg"
     },
     {
         "titre_original": "DEATH NOTE",
@@ -33,7 +35,8 @@
         "statut": "Terminé",
         "studio_animation": "Madhouse",
         "nombre_tomes": 12,
-        "nombre_episodes": 37
+        "nombre_episodes": 37,
+        "image": "death-note.jpg"
     },
     {
         "titre_original": "鬼滅の刃 (Kimetsu no Yaiba)",
@@ -45,7 +48,8 @@
         "statut": "Terminé",
         "studio_animation": "ufotable",
         "nombre_tomes": 23,
-        "nombre_episodes": 63
+        "nombre_episodes": 63,
+        "image": "demon-slayer.jpg"
     },
     {
         "titre_original": "FULLMETAL ALCHEMIST",
@@ -57,7 +61,8 @@
         "statut": "Terminé",
         "studio_animation": "Bones",
         "nombre_tomes": 27,
-        "nombre_episodes": 64
+        "nombre_episodes": 64,
+        "image": "fullmetal-alchemist-brotherhood.jpg"
     },
     {
         "titre_original": "呪術廻戦 (Jujutsu Kaisen)",
@@ -69,7 +74,8 @@
         "statut": "Terminé",
         "studio_animation": "MAPPA",
         "nombre_tomes": 27,
-        "nombre_episodes": 47
+        "nombre_episodes": 47,
+        "image": "jujutsu-kaisen.jpeg"
     },
     {
         "titre_original": "NARUTO",
@@ -81,7 +87,8 @@
         "statut": "Terminé",
         "studio_animation": "Studio Pierrot",
         "nombre_tomes": 72,
-        "nombre_episodes": 720
+        "nombre_episodes": 720,
+        "image": "naruto.jpeg"
     },
     {
         "titre_original": "僕のヒーローアカデミア (Boku no Hero Academia)",
@@ -93,7 +100,8 @@
         "statut": "Terminé",
         "studio_animation": "Bones",
         "nombre_tomes": 42,
-        "nombre_episodes": 150
+        "nombre_episodes": 150,
+        "image": "my-hero-academia.jpg"
     },
     {
         "titre_original": "チェンソーマン (Chainsaw Man)",
@@ -105,7 +113,8 @@
         "statut": "En cours",
         "studio_animation": "MAPPA",
         "nombre_tomes": 18,
-        "nombre_episodes": 12
+        "nombre_episodes": 12,
+        "image": "chainsaw-man.jpeg"
     },
     {
         "titre_original": "HUNTER×HUNTER",
@@ -117,7 +126,8 @@
         "statut": "En cours",
         "studio_animation": "Madhouse",
         "nombre_tomes": 38,
-        "nombre_episodes": 148
+        "nombre_episodes": 148,
+        "image": "hunter-x-hunter.jpg"
     },
     {
         "titre_original": "BLEACH",
@@ -129,7 +139,8 @@
         "statut": "Terminé",
         "studio_animation": "Studio Pierrot",
         "nombre_tomes": 74,
-        "nombre_episodes": 392
+        "nombre_episodes": 392,
+        "image": "bleach.jpg"
     },
     {
         "titre_original": "DRAGON BALL",
@@ -141,7 +152,8 @@
         "statut": "Terminé",
         "studio_animation": "Toei Animation",
         "nombre_tomes": 42,
-        "nombre_episodes": 444
+        "nombre_episodes": 444,
+        "image": "dragon-ball.jpg"
     },
     {
         "titre_original": "SPY×FAMILY",
@@ -153,7 +165,8 @@
         "statut": "En cours",
         "studio_animation": "Wit Studio / CloverWorks",
         "nombre_tomes": 14,
-        "nombre_episodes": 37
+        "nombre_episodes": 37,
+        "image": "spy-x-family.jpeg"
     },
     {
         "titre_original": "葬送のフリーレン (Sōsō no Frieren)",
@@ -165,7 +178,8 @@
         "statut": "En cours",
         "studio_animation": "Madhouse",
         "nombre_tomes": 13,
-        "nombre_episodes": 28
+        "nombre_episodes": 28,
+        "image": "frieren.jpeg"
     },
     {
         "titre_original": "カウボーイビバップ (Cowboy Bebop)",
@@ -177,7 +191,8 @@
         "statut": "Terminé",
         "studio_animation": "Sunrise",
         "nombre_tomes": 3,
-        "nombre_episodes": 26
+        "nombre_episodes": 26,
+        "image": "cowboy-bebop.jpg"
     },
     {
         "titre_original": "新世紀エヴァンゲリオン (Shin Seiki Evangerion)",
@@ -189,7 +204,8 @@
         "statut": "Terminé",
         "studio_animation": "Gainax",
         "nombre_tomes": 14,
-        "nombre_episodes": 26
+        "nombre_episodes": 26,
+        "image": "neon-genesis-evangelion.jpeg"
     },
     {
         "titre_original": "MONSTER",
@@ -201,7 +217,8 @@
         "statut": "Terminé",
         "studio_animation": "Madhouse",
         "nombre_tomes": 18,
-        "nombre_episodes": 74
+        "nombre_episodes": 74,
+        "image": "monster.jpg"
     },
     {
         "titre_original": "ベルセルク (Berserk)",
@@ -213,7 +230,8 @@
         "statut": "En cours",
         "studio_animation": "OLM / GEMBA",
         "nombre_tomes": 42,
-        "nombre_episodes": 36
+        "nombre_episodes": 36,
+        "image": "berserk.jpeg"
     },
     {
         "titre_original": "ヴィンランド・サガ (Vinland Saga)",
@@ -225,7 +243,8 @@
         "statut": "En cours",
         "studio_animation": "Wit Studio / MAPPA",
         "nombre_tomes": 28,
-        "nombre_episodes": 48
+        "nombre_episodes": 48,
+        "image": "vinland-saga.jpg"
     },
     {
         "titre_original": "ハイキュー!! (Haikyū!!)",
@@ -237,7 +256,8 @@
         "statut": "Terminé",
         "studio_animation": "Production I.G",
         "nombre_tomes": 45,
-        "nombre_episodes": 85
+        "nombre_episodes": 85,
+        "image": "haikyu.jpg"
     },
     {
         "titre_original": "STEINS;GATE",
@@ -249,7 +269,8 @@
         "statut": "Terminé",
         "studio_animation": "White Fox",
         "nombre_tomes": 3,
-        "nombre_episodes": 24
+        "nombre_episodes": 24,
+        "image": "steins-gate.jpg"
     },
     {
         "titre_original": "モブサイコ100 (Mob Saiko Hyaku)",
@@ -261,7 +282,8 @@
         "statut": "Terminé",
         "studio_animation": "Bones",
         "nombre_tomes": 16,
-        "nombre_episodes": 37
+        "nombre_episodes": 37,
+        "image": "mob-psycho-100.jpeg"
     },
     {
         "titre_original": "東京喰種 (Tōkyō Gūru)",
@@ -273,7 +295,8 @@
         "statut": "Terminé",
         "studio_animation": "Studio Pierrot",
         "nombre_tomes": 30,
-        "nombre_episodes": 48
+        "nombre_episodes": 48,
+        "image": "tokyo-ghoul.jpg"
     },
     {
         "titre_original": "Code Geass 反逆のルルーシュ",
@@ -285,7 +308,8 @@
         "statut": "Terminé",
         "studio_animation": "Sunrise",
         "nombre_tomes": 8,
-        "nombre_episodes": 50
+        "nombre_episodes": 50,
+        "image": "code-geass-lelouch-of-the-rebellion.jpg"
     },
     {
         "titre_original": "ジョジョの奇妙な冒険 (JoJo no Kimyō na Bōken)",
@@ -297,7 +321,8 @@
         "statut": "En cours",
         "studio_animation": "David Production",
         "nombre_tomes": 134,
-        "nombre_episodes": 190
+        "nombre_episodes": 190,
+        "image": "jojo-s-bizarre-adventure.jpeg"
     },
     {
         "titre_original": "ONE PUNCH-MAN",
@@ -309,7 +334,8 @@
         "statut": "En cours",
         "studio_animation": "Madhouse / J.C.Staff",
         "nombre_tomes": 31,
-        "nombre_episodes": 24
+        "nombre_episodes": 24,
+        "image": "one-punch-man.jpg"
     },
     {
         "titre_original": "薬屋のひとりごと (Kusuriya no Hitorigoto)",
@@ -321,6 +347,231 @@
         "statut": "En cours",
         "studio_animation": "TOHO Animation Studio / OLM",
         "nombre_tomes": 13,
-        "nombre_episodes": 24
+        "nombre_episodes": 24,
+        "image": "les-carnets-de-l-apothicaire.jpeg"
+    },
+    {
+        "titre_original": "俺だけレベルアップな件 (Na Honjaman Level Up)",
+        "titre_francais": "Solo Leveling",
+        "type": "Webtoon",
+        "genre": ["Action", "Fantasy", "Aventure"],
+        "auteur": "Chugong / DUBU",
+        "annee_parution": 2018,
+        "statut": "Terminé",
+        "studio_animation": "A-1 Pictures",
+        "nombre_tomes": 14,
+        "nombre_episodes": 25,
+        "description": "Sung Jin-Woo, le chasseur le plus faible de l'humanité, obtient le mystérieux pouvoir de monter en niveau sans limite après avoir survécu à un donjon mortel.",
+        "image": "solo-leveling.jpeg"
+    },
+    {
+        "titre_original": "신의 탑 (Sin-ui Tap)",
+        "titre_francais": "Tower of God",
+        "type": "Webtoon",
+        "genre": ["Fantasy", "Aventure", "Mystère"],
+        "auteur": "SIU",
+        "annee_parution": 2010,
+        "statut": "En cours",
+        "studio_animation": "Telecom Animation Film",
+        "nombre_tomes": null,
+        "nombre_episodes": 26,
+        "description": "Bam pénètre dans une tour gigantesque pour retrouver Rachel, la seule amie qu'il ait jamais eue. Chaque étage est une épreuve.",
+        "image": "tower-of-god.jpeg"
+    },
+    {
+        "titre_original": "Re:ゼロから始める異世界生活 (Re:Zero kara Hajimeru Isekai Seikatsu)",
+        "titre_francais": "Re:Zero",
+        "type": "Light Novel",
+        "genre": ["Fantasy", "Drame", "Psychologique"],
+        "auteur": "Tappei Nagatsuki",
+        "annee_parution": 2014,
+        "statut": "En cours",
+        "studio_animation": "White Fox",
+        "nombre_tomes": 40,
+        "nombre_episodes": 66,
+        "description": "Transporté dans un autre monde, Subaru découvre qu'il revient dans le temps à chaque fois qu'il meurt, et s'en sert pour protéger ceux qu'il aime.",
+        "image": "re-zero.jpg"
+    },
+    {
+        "titre_original": "ヴァイオレット・エヴァーガーデン (Violet Evergarden)",
+        "titre_francais": "Violet Evergarden",
+        "type": "Light Novel",
+        "genre": ["Drame", "Tranche de vie", "Fantasy"],
+        "auteur": "Kana Akatsuki",
+        "annee_parution": 2015,
+        "statut": "Terminé",
+        "studio_animation": "Kyoto Animation",
+        "nombre_tomes": 4,
+        "nombre_episodes": 13,
+        "description": "Ancienne enfant soldat, Violet devient « poupée de souvenirs automatiques » et écrit des lettres pour les autres afin de comprendre le sens des mots « je t'aime ».",
+        "image": "violet-evergarden.jpg"
+    },
+    {
+        "titre_original": "ソードアート・オンライン (Sword Art Online)",
+        "titre_francais": "Sword Art Online",
+        "type": "Light Novel",
+        "genre": ["Action", "Science-fiction", "Aventure"],
+        "auteur": "Reki Kawahara",
+        "annee_parution": 2009,
+        "statut": "En cours",
+        "studio_animation": "A-1 Pictures",
+        "nombre_tomes": 28,
+        "nombre_episodes": 96,
+        "description": "Dix mille joueurs se retrouvent piégés dans un jeu en réalité virtuelle où mourir dans le jeu signifie mourir dans la vie réelle.",
+        "image": "sword-art-online.jpg"
+    },
+    {
+        "titre_original": "かぐや様は告らせたい (Kaguya-sama wa Kokurasetai)",
+        "titre_francais": "Kaguya-sama: Love is War",
+        "type": "Manga / Anime",
+        "genre": ["Romance", "Comédie", "Scolaire"],
+        "auteur": "Aka Akasaka",
+        "annee_parution": 2015,
+        "statut": "Terminé",
+        "studio_animation": "A-1 Pictures",
+        "nombre_tomes": 28,
+        "nombre_episodes": 37,
+        "description": "Deux génies du conseil des élèves sont amoureux l'un de l'autre, mais chacun refuse de se déclarer en premier : la guerre de l'amour commence.",
+        "image": "kaguya-sama-love-is-war.jpg"
+    },
+    {
+        "titre_original": "フルーツバスケット (Furūtsu Basuketto)",
+        "titre_francais": "Fruits Basket",
+        "type": "Manga / Anime",
+        "genre": ["Shōjo", "Romance", "Drame"],
+        "auteur": "Natsuki Takaya",
+        "annee_parution": 1998,
+        "statut": "Terminé",
+        "studio_animation": "TMS Entertainment",
+        "nombre_tomes": 23,
+        "nombre_episodes": 63,
+        "description": "Tohru Honda découvre le secret de la famille Sōma : certains de ses membres se transforment en animaux du zodiaque chinois lorsqu'on les étreint.",
+        "image": "fruits-basket.jpg"
+    },
+    {
+        "titre_original": "ブルーロック (Burū Rokku)",
+        "titre_francais": "Blue Lock",
+        "type": "Manga / Anime",
+        "genre": ["Sport", "Shōnen", "Psychologique"],
+        "auteur": "Muneyuki Kaneshiro / Yūsuke Nomura",
+        "annee_parution": 2018,
+        "statut": "En cours",
+        "studio_animation": "8bit",
+        "nombre_tomes": 32,
+        "nombre_episodes": 38,
+        "description": "Trois cents attaquants sont enfermés dans un centre d'entraînement radical pour former le meilleur buteur égoïste du Japon.",
+        "image": "blue-lock.jpeg"
+    },
+    {
+        "titre_original": "ダンダダン (Dandadan)",
+        "titre_francais": "Dandadan",
+        "type": "Manga / Anime",
+        "genre": ["Action", "Comédie", "Surnaturel"],
+        "auteur": "Yukinobu Tatsu",
+        "annee_parution": 2021,
+        "statut": "En cours",
+        "studio_animation": "Science SARU",
+        "nombre_tomes": 20,
+        "nombre_episodes": 24,
+        "description": "Momo croit aux fantômes, Okarun aux extraterrestres. Pour se départager, ils vont tous deux se retrouver plongés dans le paranormal.",
+        "image": "dandadan.jpeg"
+    },
+    {
+        "titre_original": "【推しの子】 (Oshi no Ko)",
+        "titre_francais": "Oshi no Ko",
+        "type": "Manga / Anime",
+        "genre": ["Drame", "Mystère", "Surnaturel"],
+        "auteur": "Aka Akasaka / Mengo Yokoyari",
+        "annee_parution": 2020,
+        "statut": "Terminé",
+        "studio_animation": "Doga Kobo",
+        "nombre_tomes": 16,
+        "nombre_episodes": 24,
+        "description": "Réincarnés en enfants d'une idole adulée, deux jumeaux plongent dans les coulisses de l'industrie du divertissement pour découvrir la vérité sur un drame.",
+        "image": "oshi-no-ko.jpeg"
+    },
+    {
+        "titre_original": "メイドインアビス (Made in Abyss)",
+        "titre_francais": "Made in Abyss",
+        "type": "Manga / Anime",
+        "genre": ["Aventure", "Dark Fantasy", "Mystère"],
+        "auteur": "Akihito Tsukushi",
+        "annee_parution": 2012,
+        "statut": "En cours",
+        "studio_animation": "Kinema Citrus",
+        "nombre_tomes": 13,
+        "nombre_episodes": 25,
+        "description": "Riko, apprentie exploratrice, descend dans l'Abysse, un gouffre immense et inexploré, en compagnie d'un mystérieux garçon robot nommé Reg.",
+        "image": "made-in-abyss.jpg"
+    },
+    {
+        "titre_original": "SLAM DUNK",
+        "titre_francais": "Slam Dunk",
+        "type": "Manga / Anime",
+        "genre": ["Sport", "Comédie", "Shōnen"],
+        "auteur": "Takehiko Inoue",
+        "annee_parution": 1990,
+        "statut": "Terminé",
+        "studio_animation": "Toei Animation",
+        "nombre_tomes": 31,
+        "nombre_episodes": 101,
+        "description": "Hanamichi Sakuragi, délinquant au grand cœur, rejoint l'équipe de basket de son lycée pour impressionner la fille qu'il aime.",
+        "image": "slam-dunk.jpg"
+    },
+    {
+        "titre_original": "AKIRA",
+        "titre_francais": "Akira",
+        "type": "Manga",
+        "genre": ["Science-fiction", "Action", "Seinen"],
+        "auteur": "Katsuhiro Ōtomo",
+        "annee_parution": 1982,
+        "statut": "Terminé",
+        "studio_animation": "TMS Entertainment",
+        "nombre_tomes": 6,
+        "nombre_episodes": null,
+        "description": "Dans le Néo-Tokyo post-apocalyptique, un jeune motard développe des pouvoirs psychiques destructeurs liés à un projet militaire secret.",
+        "image": "akira.jpg"
+    },
+    {
+        "titre_original": "ぼっち・ざ・ろっく！ (Bocchi the Rock!)",
+        "titre_francais": "Bocchi the Rock!",
+        "type": "Manga / Anime",
+        "genre": ["Comédie", "Tranche de vie"],
+        "auteur": "Aki Hamaji",
+        "annee_parution": 2017,
+        "statut": "En cours",
+        "studio_animation": "CloverWorks",
+        "nombre_tomes": 7,
+        "nombre_episodes": 12,
+        "description": "Hitori Gotō, guitariste douée mais maladivement timide, rejoint un groupe de rock et doit affronter la scène… et les autres.",
+        "image": "bocchi-the-rock.jpeg"
+    },
+    {
+        "titre_original": "無職転生 (Mushoku Tensei)",
+        "titre_francais": "Mushoku Tensei",
+        "type": "Light Novel",
+        "genre": ["Fantasy", "Aventure", "Drame"],
+        "auteur": "Rifujin na Magonote",
+        "annee_parution": 2014,
+        "statut": "Terminé",
+        "studio_animation": "Studio Bind",
+        "nombre_tomes": 26,
+        "nombre_episodes": 48,
+        "description": "Un homme sans avenir meurt et se réincarne dans un monde de magie, bien décidé à vivre cette seconde vie sans regrets.",
+        "image": "mushoku-tensei.jpeg"
+    },
+    {
+        "titre_original": "四月は君の嘘 (Shigatsu wa Kimi no Uso)",
+        "titre_francais": "Your Lie in April",
+        "type": "Manga / Anime",
+        "genre": ["Romance", "Drame", "Scolaire"],
+        "auteur": "Naoshi Arakawa",
+        "annee_parution": 2011,
+        "statut": "Terminé",
+        "studio_animation": "A-1 Pictures",
+        "nombre_tomes": 11,
+        "nombre_episodes": 22,
+        "description": "Ancien prodige du piano, Kōsei ne joue plus depuis la mort de sa mère, jusqu'à sa rencontre avec Kaori, une violoniste libre et lumineuse.",
+        "image": "your-lie-in-april.jpg"
     }
 ]
