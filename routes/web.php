@@ -5,6 +5,7 @@ use App\Http\Controllers\LectureController;
 use App\Http\Controllers\OeuvreController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AvisController;
 
 Route::view('/', 'home')->name('home');
 Route::view('/contact', 'contact')->name('contact');
@@ -35,6 +36,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/lectures', [LectureController::class, 'store'])->name('lectures.store');
     Route::put('/lectures/{user}/{oeuvre}', [LectureController::class, 'update'])->name('lectures.update');
     Route::delete('/lectures/{user}/{oeuvre}', [LectureController::class, 'destroy'])->name('lectures.destroy');
+
+    Route::post('/oeuvres/{oeuvre}/avis', [AvisController::class, 'store'])->name('oeuvres.avis.store');
+    Route::put('/oeuvres/{oeuvre}/avis/{user}', [AvisController::class, 'update'])->name('oeuvres.avis.update');
+    Route::delete('/oeuvres/{oeuvre}/avis/{user}', [AvisController::class, 'destroy'])->name('oeuvres.avis.destroy');
 });
 
 Route::get('/oeuvres/{oeuvre}/episodes/{episode}', [EpisodeController::class, 'show'])
