@@ -564,6 +564,102 @@
     .page-intro p {
         font-size: 1.1rem;
     }
+
+    /* ---------- Page d'erreur 404 ---------- */
+    .error-page {
+        position: relative;
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 4rem 0 2rem;
+        text-align: center;
+    }
+
+    .error-kanji {
+        position: absolute;
+        inset: 1rem 0 auto;
+        z-index: -1;
+        font-size: clamp(7rem, 22vw, 12rem);
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        opacity: 0.06;
+        user-select: none;
+    }
+
+    .error-code {
+        font-size: clamp(5rem, 16vw, 8rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        background: linear-gradient(135deg, var(--color-otaku-purple), var(--color-otaku-pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+    }
+
+    .error-page h1 {
+        font-size: clamp(1.5rem, 3.5vw, 2rem);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+    }
+
+    .error-text {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Fausse barre de recherche avant le rickroll */
+    .rick-progress {
+        height: 6px;
+        max-width: 20rem;
+        margin: 0 auto;
+        overflow: hidden;
+        background: var(--surface-3);
+        border-radius: 999px;
+    }
+
+    .rick-progress span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--color-otaku-purple), var(--color-otaku-pink));
+        animation: rick-chargement 2.2s ease-in-out forwards;
+    }
+
+    @keyframes rick-chargement {
+        from { width: 0; }
+        70% { width: 85%; }
+        to { width: 100%; }
+    }
+
+    .rick-frame {
+        position: relative;
+        max-width: 28rem;
+        margin: 0 auto;
+        aspect-ratio: 306 / 254;
+        overflow: hidden;
+        background: #000;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+
+    .rick-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .rick-escape {
+        margin-top: 1.5rem;
+        font-size: 0.8rem;
+    }
+
+    .rick-escape a {
+        color: var(--text-subtle);
+    }
 }
 
 /* ============================================================
