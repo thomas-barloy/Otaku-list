@@ -118,10 +118,12 @@ composer test
 ## Versions (tags)
 
 Les différentes versions livrées du projet (jalons) sont disponibles ici :
-Jalon 1 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-1?ref_type=tags
-Jalon 2 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-2?ref_type=tags
-Jalon 3 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-3?ref_type=tags
-Jalon 4 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-4?ref_type=tags
+
+- Jalon 1 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-1?ref_type=tags
+- Jalon 2 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-2?ref_type=tags
+- Jalon 3 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-3?ref_type=tags
+- Jalon 4 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-4?ref_type=tags
+- Jalon 5 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/tree/jalon-5?ref_type=tags
 
 
 # Répartition des tâches sur le 2ème rendu de projet :
