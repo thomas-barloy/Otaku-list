@@ -24,11 +24,18 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+
+        $prenom = fake()->firstName();
+        $nom = fake()->lastName();
+
         return [
-            'name' => fake()->name(),
+            'name' => $prenom.' '.$nom,
+            'nom' => $nom,
+            'prenom' => $prenom,
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => User::ROLE_USER,
             'remember_token' => Str::random(10),
         ];
     }
@@ -40,6 +47,26 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    /**
+     * Utilisateur ayant le rôle contributeur.
+     */
+    public function contributeur(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_CONTRIBUTEUR,
+        ]);
+    }
+
+    /**
+     * Utilisateur ayant le rôle administrateur.
+     */
+    public function administrateur(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_ADMINISTRATEUR,
         ]);
     }
 }
