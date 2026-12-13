@@ -62,8 +62,8 @@ Relations :
 - **Studio 1 – N Œuvres** et **Œuvre 1 – N Épisodes** ;
 - **Œuvres N – N Genres** via la table pivot `genre_oeuvre` ;
 - **Users N – N Œuvres** via deux tables pivot avec attributs et **clé primaire composée** `(oeuvre_id, user_id)` :
-  - `lectures` (statut, note personnelle) – modèle `Lecture` ;
-  - `avis` (titre, contenu, note de 1 à 5) – modèle `Avis`.
+    - `lectures` (statut, note personnelle) – modèle `Lecture` ;
+    - `avis` (titre, contenu, note de 1 à 5) – modèle `Avis`.
 
 Les modèles `Avis` et `Lecture` héritent de `Pivot`. C'est pourquoi les routes identifient un avis ou une lecture par le couple `{oeuvre}` + `{user}` plutôt que par un `id`.
 
@@ -128,7 +128,7 @@ Jalon 4 : https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list/-/t
 
 # OTAKULIST (Rapport)
 
-**Formation :** BUT 2A  
+**Formation :** BUT 2A
 
 **Membres du groupe :**
 - BARLOY Thomas
