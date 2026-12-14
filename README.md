@@ -82,7 +82,8 @@ Prérequis : PHP 8.3+, Composer, Node.js et npm.
 git clone https://gitlab.univ-artois.fr/lucas_vanstraceele/projet-otaku-list.git
 cd projet-otaku-list
 
-# dépendances, .env, clé d'application, migrations, build des assets
+# dépendances, .env, clé d'application, migrations, lien public/storage, build des assets
+# (sans le lien public/storage, les images des œuvres ne s'affichent pas : `php artisan storage:link` pour le recréer)
 composer setup
 
 # données de démonstration (utilisateurs, studios, œuvres, épisodes, genres, avis, lectures)
